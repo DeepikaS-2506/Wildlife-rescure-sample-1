@@ -40,9 +40,9 @@
   ];
   const flowers = [
     [137, 196, "#ffdf63"], [205, 319, "#ff8ba4"], [315, 268, "#f7f1df"],
-    [288, 421, "#ffcf5e"], [363, 212, "#f39ac5"], [433, 115, "#ffed79"],
+    [288, 421, "#ffcf5e"], [281, 89, "#f39ac5"], [433, 115, "#ffed79"],
     [474, 245, "#fff5dc"], [644, 198, "#f58cac"], [682, 362, "#ffda62"],
-    [796, 277, "#fff1bd"], [825, 197, "#ff95ad"], [785, 425, "#f8f2d5"],
+    [796, 277, "#fff1bd"], [882, 421, "#ff95ad"], [785, 425, "#f8f2d5"],
     [131, 344, "#f28eb0"], [336, 359, "#ffe56b"], [711, 112, "#fff1bd"],
     [769, 382, "#ff99ae"], [462, 433, "#f6f0dc"], [230, 114, "#ff9bb0"]
   ];
@@ -280,8 +280,8 @@
 
     const grassTufts = [
       [111, 252, "#6eaa52"], [228, 390, "#81b854"], [301, 144, "#72aa4f"],
-      [350, 308, "#72a84e"], [420, 182, "#77ad50"], [474, 351, "#75aa4f"],
-      [656, 252, "#71a74e"], [708, 306, "#80b651"], [803, 148, "#6ca34b"],
+      [350, 308, "#72a84e"], [420, 182, "#77ad50"],
+      [708, 306, "#80b651"],
       [825, 318, "#74aa50"], [280, 475, "#79ae51"], [116, 434, "#7bb154"]
     ];
     bushes.forEach(bush => drawBush(bush[0], bush[1], bush[2]));
@@ -291,14 +291,26 @@
     trees.forEach(tree => drawTree(tree[0], tree[1], tree[2]));
 
     ctx.save();
-    ctx.setLineDash([3, 10]);
     ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(255, 247, 201, .86)";
-    ctx.lineWidth = 3;
+    ctx.lineJoin = "round";
     ctx.beginPath();
-    ctx.moveTo(100, 270); ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
-    ctx.moveTo(274, 154); ctx.bezierCurveTo(375, 174, 408, 374, 490, 396);
-    ctx.moveTo(490, 396); ctx.bezierCurveTo(625, 374, 632, 168, 769, 145);
+    ctx.moveTo(100, 270);
+    ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
+    ctx.bezierCurveTo(375, 174, 408, 374, 490, 396);
+    ctx.bezierCurveTo(565, 374, 565, 230, 769, 145);
+    ctx.bezierCurveTo(835, 160, 858, 248, 898, 275);
+    ctx.strokeStyle = "#98734d";
+    ctx.lineWidth = 68;
+    ctx.stroke();
+    ctx.strokeStyle = "#c5a16b";
+    ctx.lineWidth = 60;
+    ctx.stroke();
+    ctx.strokeStyle = "#ead5a2";
+    ctx.lineWidth = 50;
+    ctx.stroke();
+    ctx.setLineDash([3, 17]);
+    ctx.strokeStyle = "rgba(255, 248, 220, .72)";
+    ctx.lineWidth = 3;
     ctx.stroke();
     ctx.restore();
 
