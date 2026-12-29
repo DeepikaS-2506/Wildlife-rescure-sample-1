@@ -37,10 +37,16 @@ body {
 .eyebrow { margin: 0 0 5px; color: #8d9d75; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
 h1 { margin: 0; color: #234f36; font-family: Nunito, sans-serif; font-size: clamp(24px, 3vw, 33px); font-weight: 900; letter-spacing: -.7px; line-height: 1.15; }
 .subtitle { margin: 6px 0 0; color: #778477; font-size: 13px; }
+.game-stats { display: flex; align-items: stretch; gap: 9px; }
 .rescue-counter { display: flex; align-items: center; gap: 10px; min-width: 142px; padding: 10px 14px; border: 1px solid #e2edda; border-radius: 14px; background: #f3f8ed; color: #396448; }
 .counter-icon { font-size: 22px; }
 .rescue-counter strong { display: block; font-family: Nunito, sans-serif; font-size: 20px; line-height: 1; }
 .rescue-counter small { color: #7a8a78; font-size: 10px; font-weight: 600; }
+.score-card { display: flex; min-width: 112px; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid #f0dfaa; border-radius: 14px; background: #fff8df; color: #725c24; }
+.score-icon { font-size: 22px; }
+.score-details > small { display: block; color: #987b34; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.score-details strong { display: flex; align-items: baseline; gap: 4px; font-family: Nunito, sans-serif; font-size: 20px; line-height: 1; }
+.score-details strong small { color: #887543; font: 600 9px "DM Sans", sans-serif; }
 
 .scene-wrap { position: relative; overflow: hidden; border: 5px solid #e9eddb; border-radius: 16px; background: #dcecc7; }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -85,12 +91,18 @@ kbd { display: grid; width: 20px; height: 20px; place-items: center; border: 1px
   .top-note { max-width: 150px; font-size: 10px; line-height: 1.35; }
   .game-card { padding: 17px 12px 13px; border-radius: 18px; }
   .game-heading { margin: 0 2px 13px; }
+  .game-stats { flex-direction: column; gap: 4px; }
   .eyebrow { font-size: 8px; letter-spacing: 1.1px; }
   .subtitle { max-width: 230px; font-size: 11px; line-height: 1.4; }
   .rescue-counter { min-width: unset; gap: 6px; padding: 8px; }
   .counter-icon { font-size: 17px; }
   .rescue-counter strong { font-size: 17px; }
   .rescue-counter small { font-size: 8px; }
+  .score-card { min-width: unset; gap: 6px; padding: 6px 8px; border-radius: 11px; }
+  .score-icon { font-size: 16px; }
+  .score-details > small { font-size: 7px; }
+  .score-details strong { font-size: 16px; }
+  .score-details strong small { font-size: 8px; }
   .scene-wrap { border-width: 3px; border-radius: 11px; }
   .start-screen { padding: 9px; }
   .start-panel { padding: 12px 12px 13px; border-radius: 14px; }

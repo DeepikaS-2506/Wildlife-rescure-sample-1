@@ -25,9 +25,15 @@
           <h1 id="game-title">Wildlife Rescue</h1>
           <p class="subtitle">Help our forest friends find a safe place.</p>
         </div>
-        <div class="rescue-counter" aria-live="polite">
-          <span class="counter-icon" aria-hidden="true">💚</span>
-          <span><strong id="treated-count">0</strong><small> of 3 treated</small></span>
+        <div class="game-stats">
+          <div class="rescue-counter" aria-live="polite">
+            <span class="counter-icon" aria-hidden="true">💚</span>
+            <span><strong id="treated-count">0</strong><small> of 3 treated</small></span>
+          </div>
+          <div class="score-card" aria-label="Score">
+            <span class="score-icon" aria-hidden="true">⭐</span>
+            <span class="score-details"><small>SCORE</small><strong><span id="score-count" aria-live="polite">0</span><small> points</small></strong></span>
+          </div>
         </div>
       </div>
 

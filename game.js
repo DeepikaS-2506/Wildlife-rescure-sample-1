@@ -2,6 +2,7 @@
   const canvas = document.querySelector("#game-canvas");
   const ctx = canvas.getContext("2d");
   const counter = document.querySelector("#treated-count");
+  const scoreDisplay = document.querySelector("#score-count");
   const message = document.querySelector("#mission-message");
   const tip = document.querySelector("#scene-tip");
   const restartButton = document.querySelector("#restart-button");
@@ -15,6 +16,7 @@
 
   const width = canvas.width;
   const height = canvas.height;
+  const pointsPerTreatment = 100;
   const keys = new Set();
   const directions = {
     ArrowUp: [0, -1],
@@ -49,6 +51,7 @@
   ];
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
+  let score = 0;
   let nearbyAnimal = null;
   let complete = false;
   let started = false;
@@ -634,10 +637,12 @@
 
     animal.found = true;
     rescued += 1;
+    score += pointsPerTreatment;
     nearbyAnimal = null;
     counter.textContent = String(rescued);
+    scoreDisplay.textContent = String(score);
     firstAidButton.disabled = true;
-    announce(`First aid complete! ${animal.name} is feeling better!`);
+    announce(`First aid complete! ${animal.name} feels better! +${pointsPerTreatment} points!`);
     if (rescued === animalDetails.length) {
       message.textContent = "First aid done! Take everyone to the rescue van!";
     }
@@ -698,11 +703,13 @@
   function restart() {
     ranger = { x: 95, y: 270 };
     rescued = 0;
+    score = 0;
     nearbyAnimal = null;
     complete = false;
     started = true;
     animalDetails.forEach(animal => { animal.found = false; });
     counter.textContent = "0";
+    scoreDisplay.textContent = "0";
     firstAidButton.disabled = true;
     message.textContent = "Give all 3 animals first aid and take them to the rescue van!";
     tip.textContent = "Find each animal and bring them to the van!";
