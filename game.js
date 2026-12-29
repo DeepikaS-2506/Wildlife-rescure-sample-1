@@ -12,9 +12,15 @@
   const startScreen = document.querySelector("#start-screen");
   const startTitle = document.querySelector("#start-title");
   const startCopy = document.querySelector("#start-copy");
+  const startBadge = document.querySelector("#start-badge");
   const startButton = document.querySelector("#start-button");
   const firstAidButton = document.querySelector("#first-aid-touch-button");
   const touchButtons = document.querySelectorAll("[data-move]");
+  const levelButtons = document.querySelectorAll("[data-level]");
+  const switchInstructions = document.querySelectorAll(".switch-instruction");
+  const levelEyebrow = document.querySelector("#level-eyebrow");
+  const levelSubtitle = document.querySelector("#level-subtitle");
+  const treatedTotal = document.querySelector("#treated-total");
 
   const width = canvas.width;
   const height = canvas.height;
@@ -27,35 +33,88 @@
     ArrowLeft: [-1, 0],
     ArrowRight: [1, 0]
   };
-  const animalDetails = [
-    { name: "Bunny", type: "rabbit", x: 274, y: 154, kitX: 230, kitY: 121, color: "#fff2ce", found: false },
-    { name: "Deer fawn", type: "deer", x: 724, y: 230, kitX: 690, kitY: 174, color: "#ffe2c9", found: false }
-  ];
-  const trees = [
+  const levelConfigs = {
+    meadow: {
+      eyebrow: "LEVEL 1 · RIVER MEADOW",
+      subtitle: "Help the bunny and deer, then reach the rescue van.",
+      animalsLabel: "bunny and deer",
+      startCopy: "Give both animal friends first aid, then guide them to the safe van.",
+      mission: "Give the bunny and deer first aid, then take them to the van!",
+      start: { x: 95, y: 270 },
+      van: { x: 861, y: 247, finishX: 898, finishY: 275 },
+      animals: [
+        { name: "Bunny", type: "rabbit", x: 274, y: 154, kitX: 230, kitY: 121, color: "#fff2ce", found: false },
+        { name: "Deer fawn", type: "deer", x: 724, y: 230, kitX: 690, kitY: 174, color: "#ffe2c9", found: false }
+      ],
+      trees: [
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
     [615, 110, .94], [852, 355, 1.08], [893, 113, .8], [79, 376, .77]
-  ];
-  const bushes = [
+      ],
+      bushes: [
     [42, 220, .78], [48, 460, .86], [314, 478, .82], [447, 76, .74],
     [676, 477, .86], [832, 452, .82], [929, 360, .8], [922, 174, .76]
-  ];
-  const rocks = [
+      ],
+      rocks: [
     [32, 332, .82], [238, 474, .86], [465, 484, .82],
     [738, 478, .9], [936, 455, .82]
-  ];
-  const flowers = [
+      ],
+      flowers: [
     [137, 196, "#ffdf63"], [205, 319, "#ff8ba4"], [315, 268, "#f7f1df"],
     [288, 421, "#ffcf5e"], [281, 89, "#f39ac5"], [433, 115, "#ffed79"],
     [474, 245, "#fff5dc"], [644, 198, "#f58cac"], [682, 362, "#ffda62"],
     [796, 277, "#fff1bd"], [882, 421, "#ff95ad"], [785, 425, "#f8f2d5"],
     [131, 344, "#f28eb0"], [336, 359, "#ffe56b"], [711, 112, "#fff1bd"],
     [769, 382, "#ff99ae"], [462, 433, "#f6f0dc"], [250, 82, "#ff9bb0"]
-  ];
-  let ranger = { x: 95, y: 270 };
+      ],
+      switches: []
+    },
+    grove: {
+      eyebrow: "LEVEL 2 · TWILIGHT GROVE",
+      subtitle: "Help the owl, bunny, and fawn through the glowing grove.",
+      animalsLabel: "owl, bunny, and fawn",
+      startCopy: "Help three forest friends, try the glowing switches, then reach the rescue van.",
+      mission: "Rescue the owl, bunny, and fawn, then reach the van!",
+      start: { x: 72, y: 455 },
+      van: { x: 845, y: 69, finishX: 882, finishY: 94 },
+      animals: [
+        { name: "Bunny", type: "rabbit", x: 205, y: 390, kitX: 167, kitY: 365, color: "#fff2ce", found: false },
+        { name: "Little owl", type: "owl", x: 452, y: 200, kitX: 407, kitY: 171, color: "#e5dcff", found: false },
+        { name: "Deer fawn", type: "deer", x: 686, y: 368, kitX: 729, kitY: 340, color: "#ffe2c9", found: false }
+      ],
+      trees: [
+        [100, 120, .95], [274, 76, .82], [435, 91, .86], [662, 91, .93],
+        [910, 300, 1.02], [870, 454, .91], [552, 485, .84], [322, 490, .89], [73, 302, .83]
+      ],
+      bushes: [
+        [48, 188, .8], [151, 92, .74], [372, 112, .73], [779, 108, .78],
+        [926, 333, .82], [788, 474, .8], [478, 463, .73], [87, 509, .72]
+      ],
+      rocks: [
+        [37, 397, .8], [245, 286, .8], [543, 116, .76], [752, 480, .83], [923, 420, .74]
+      ],
+      flowers: [
+        [142, 315, "#d8bcff"], [292, 417, "#f6d973"], [348, 227, "#ffc4df"],
+        [510, 340, "#a9e8d2"], [604, 154, "#f5d477"], [769, 366, "#d8bcff"],
+        [806, 217, "#ffc4df"], [186, 485, "#a9e8d2"], [598, 431, "#f5d477"]
+      ],
+      switches: [
+        { name: "Mushroom lights", x: 332, y: 314, effect: "mushrooms", active: false },
+        { name: "Fireflies", x: 778, y: 252, effect: "fireflies", active: false }
+      ]
+    }
+  };
+  let currentLevel = levelConfigs.meadow;
+  let animalDetails = currentLevel.animals;
+  let trees = currentLevel.trees;
+  let bushes = currentLevel.bushes;
+  let rocks = currentLevel.rocks;
+  let flowers = currentLevel.flowers;
+  let switches = currentLevel.switches;
+  let ranger = { ...currentLevel.start };
   let rescued = 0;
   let score = 0;
   let remainingSeconds = missionDurationSeconds;
-  let nearbyAnimal = null;
+  let nearbyTarget = null;
   let complete = false;
   let started = false;
   let lastTime = 0;
@@ -181,6 +240,159 @@
     ctx.restore();
   }
 
+  function drawMeadowPath() {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(100, 270);
+    ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
+    ctx.bezierCurveTo(380, 165, 475, 294, 565, 294);
+    ctx.bezierCurveTo(625, 294, 650, 220, 724, 230);
+    ctx.bezierCurveTo(790, 236, 858, 248, 898, 275);
+    ctx.strokeStyle = "#98734d";
+    ctx.lineWidth = 68;
+    ctx.stroke();
+    ctx.strokeStyle = "#c5a16b";
+    ctx.lineWidth = 60;
+    ctx.stroke();
+    ctx.strokeStyle = "#ead5a2";
+    ctx.lineWidth = 50;
+    ctx.stroke();
+    ctx.setLineDash([3, 17]);
+    ctx.strokeStyle = "rgba(255, 248, 220, .72)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGroveTree(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(12, 31, 39, .25)";
+    ctx.beginPath(); ctx.ellipse(1, 26, 34, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#795543";
+    ctx.fillRect(-6, 8, 12, 28);
+    ctx.fillStyle = "#315c50";
+    ctx.beginPath(); ctx.arc(0, -6, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#477565";
+    ctx.beginPath(); ctx.arc(-14, -15, 17, 0, Math.PI * 2); ctx.arc(13, -11, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#6b9272";
+    ctx.beginPath(); ctx.arc(-7, -21, 10, 0, Math.PI * 2); ctx.arc(12, -7, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#b7d88e";
+    ctx.beginPath(); ctx.arc(-14, -19, 3, 0, Math.PI * 2); ctx.arc(7, -13, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGroveBackground() {
+    const grove = ctx.createLinearGradient(0, 0, 0, height);
+    grove.addColorStop(0, "#426d64");
+    grove.addColorStop(.52, "#588071");
+    grove.addColorStop(1, "#385e57");
+    ctx.fillStyle = grove;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "rgba(30, 62, 59, .58)";
+    ctx.beginPath(); ctx.ellipse(32, 113, 235, 155, -.12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(930, 110, 250, 158, .1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(116, 153, 111, .36)";
+    ctx.beginPath(); ctx.ellipse(100, 465, 280, 122, -.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(890, 484, 270, 120, .1, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#f4e3a8";
+    ctx.beginPath(); ctx.arc(815, 72, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(244, 227, 168, .17)";
+    ctx.beginPath(); ctx.arc(815, 72, 43, 0, Math.PI * 2); ctx.fill();
+    [[130, 73], [355, 54], [521, 73], [708, 129], [928, 91], [891, 327], [362, 176], [93, 220]].forEach(([x, y], i) => {
+      ctx.fillStyle = i % 2 ? "rgba(255, 242, 190, .8)" : "rgba(205, 235, 188, .8)";
+      ctx.beginPath(); ctx.arc(x, y, i % 3 === 0 ? 2 : 1.4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    ctx.fillStyle = "rgba(62, 110, 98, .83)";
+    ctx.beginPath(); ctx.ellipse(510, 458, 79, 37, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#6cb4a8";
+    ctx.beginPath(); ctx.ellipse(510, 454, 70, 29, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(209, 242, 213, .75)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(510, 454, 44, 13, -.08, .1, 2.6); ctx.stroke();
+  }
+
+  function drawMushrooms(lightsOn) {
+    [[365, 157], [548, 105], [827, 384], [171, 264], [565, 429], [753, 458]].forEach(([x, y]) => {
+      if (lightsOn) {
+        ctx.fillStyle = "rgba(255, 224, 152, .19)";
+        ctx.beginPath(); ctx.arc(x, y, 27, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#e7d3b0";
+      ctx.fillRect(x - 3, y - 1, 6, 12);
+      ctx.fillStyle = lightsOn ? "#f5b889" : "#b77e80";
+      ctx.beginPath(); ctx.ellipse(x, y - 2, 12, 6, 0, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = lightsOn ? "#fff0bc" : "#d8b6a4";
+      ctx.beginPath(); ctx.arc(x - 4, y - 4, 1.5, 0, Math.PI * 2); ctx.arc(x + 4, y - 4, 1.5, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawFireflies(on) {
+    if (!on) return;
+    [[125, 246], [292, 120], [376, 434], [518, 276], [621, 142], [752, 328], [842, 311], [900, 221], [603, 472]].forEach(([x, y], i) => {
+      ctx.fillStyle = "rgba(255, 236, 145, .2)";
+      ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = i % 2 ? "#fff2a1" : "#d9f3a5";
+      ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawEnvironmentSwitch(environmentSwitch) {
+    ctx.save();
+    ctx.translate(environmentSwitch.x, environmentSwitch.y);
+    ctx.fillStyle = "rgba(19, 43, 40, .25)";
+    ctx.beginPath(); ctx.ellipse(0, 12, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8b694a";
+    ctx.fillRect(-3, -15, 6, 26);
+    ctx.fillStyle = "#d9c79d";
+    ctx.beginPath(); ctx.roundRect(-14, -25, 28, 19, 6); ctx.fill();
+    ctx.fillStyle = environmentSwitch.active ? "#f5c95c" : "#859d89";
+    ctx.beginPath(); ctx.arc(0, -16, 6, 0, Math.PI * 2); ctx.fill();
+    if (environmentSwitch.active) {
+      ctx.fillStyle = "rgba(255, 230, 145, .25)";
+      ctx.beginPath(); ctx.arc(0, -16, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f5c95c";
+      ctx.beginPath(); ctx.arc(0, -16, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#fff9e8";
+    ctx.font = "700 9px 'DM Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(environmentSwitch.name, 0, 25);
+    ctx.restore();
+  }
+
+  function drawGrovePath() {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(72, 455);
+    ctx.bezierCurveTo(126, 450, 151, 388, 205, 390);
+    ctx.bezierCurveTo(298, 394, 351, 243, 452, 200);
+    ctx.bezierCurveTo(548, 160, 590, 341, 686, 368);
+    ctx.bezierCurveTo(773, 392, 812, 160, 882, 94);
+    ctx.strokeStyle = "#8a7563";
+    ctx.lineWidth = 68;
+    ctx.stroke();
+    ctx.strokeStyle = "#c4aa82";
+    ctx.lineWidth = 60;
+    ctx.stroke();
+    ctx.strokeStyle = "#e7d4a9";
+    ctx.lineWidth = 50;
+    ctx.stroke();
+    ctx.setLineDash([3, 17]);
+    ctx.strokeStyle = "rgba(255, 249, 218, .72)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawFlower(x, y, color) {
     ctx.save();
     ctx.translate(x, y);
@@ -276,80 +488,64 @@
 
   function drawWorld() {
     ctx.clearRect(0, 0, width, height);
-    const meadow = ctx.createLinearGradient(0, 0, 0, height);
-    meadow.addColorStop(0, "#a9d77c");
-    meadow.addColorStop(.52, "#b8df86");
-    meadow.addColorStop(1, "#9ed073");
-    ctx.fillStyle = meadow;
-    ctx.fillRect(0, 0, width, height);
+    if (currentLevel === levelConfigs.meadow) {
+      const meadow = ctx.createLinearGradient(0, 0, 0, height);
+      meadow.addColorStop(0, "#a9d77c");
+      meadow.addColorStop(.52, "#b8df86");
+      meadow.addColorStop(1, "#9ed073");
+      ctx.fillStyle = meadow;
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#a4cf78";
+      ctx.beginPath(); ctx.ellipse(80, 74, 240, 102, -.08, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#b2da80";
+      ctx.beginPath(); ctx.ellipse(910, 468, 248, 105, -.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffdc75";
+      ctx.beginPath(); ctx.arc(818, 63, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255, 239, 177, .45)";
+      ctx.beginPath(); ctx.arc(818, 63, 38, 0, Math.PI * 2); ctx.fill();
+      drawCloud(198, 55, .8);
+      drawCloud(700, 91, .62);
+      ctx.fillStyle = "rgba(255, 246, 184, .24)";
+      ctx.beginPath(); ctx.ellipse(320, 260, 335, 195, -.04, 0, Math.PI * 2); ctx.fill();
+      drawRiver();
+      drawBridge();
+    } else {
+      drawGroveBackground();
+      drawMushrooms(switches[0].active);
+      drawFireflies(switches[1].active);
+    }
 
-    ctx.fillStyle = "#a4cf78";
-    ctx.beginPath();
-    ctx.ellipse(80, 74, 240, 102, -.08, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#b2da80";
-    ctx.beginPath();
-    ctx.ellipse(910, 468, 248, 105, -.15, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffdc75";
-    ctx.beginPath(); ctx.arc(818, 63, 26, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(255, 239, 177, .45)";
-    ctx.beginPath(); ctx.arc(818, 63, 38, 0, Math.PI * 2); ctx.fill();
-    drawCloud(198, 55, .8);
-    drawCloud(700, 91, .62);
-
-    ctx.fillStyle = "rgba(255, 246, 184, .24)";
-    ctx.beginPath();
-    ctx.ellipse(320, 260, 335, 195, -.04, 0, Math.PI * 2);
-    ctx.fill();
-    drawRiver();
-    drawBridge();
-
-    const grassTufts = [
+    const meadowTufts = [
       [111, 252, "#6eaa52"], [228, 390, "#81b854"], [301, 144, "#72aa4f"],
       [350, 308, "#72a84e"], [420, 182, "#77ad50"],
       [708, 306, "#80b651"],
       [825, 318, "#74aa50"], [280, 475, "#79ae51"], [116, 434, "#7bb154"]
     ];
+    const groveTufts = [
+      [125, 275, "#a7c58c"], [303, 185, "#b2cb91"], [384, 356, "#9dbd8b"],
+      [522, 255, "#b5d098"], [627, 425, "#a8c68a"], [810, 325, "#b0c88e"]
+    ];
+    const grassTufts = currentLevel === levelConfigs.meadow ? meadowTufts : groveTufts;
     bushes.forEach(bush => drawBush(bush[0], bush[1], bush[2]));
     rocks.forEach(rock => drawRock(rock[0], rock[1], rock[2]));
     grassTufts.forEach(([x, y, color]) => drawGrassTuft(x, y, color));
     flowers.forEach(([x, y, color]) => drawFlower(x, y, color));
-    trees.forEach(tree => drawTree(tree[0], tree[1], tree[2]));
-
-    ctx.save();
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(100, 270);
-    ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
-    ctx.bezierCurveTo(380, 165, 475, 294, 565, 294);
-    ctx.bezierCurveTo(625, 294, 650, 220, 724, 230);
-    ctx.bezierCurveTo(790, 236, 858, 248, 898, 275);
-    ctx.strokeStyle = "#98734d";
-    ctx.lineWidth = 68;
-    ctx.stroke();
-    ctx.strokeStyle = "#c5a16b";
-    ctx.lineWidth = 60;
-    ctx.stroke();
-    ctx.strokeStyle = "#ead5a2";
-    ctx.lineWidth = 50;
-    ctx.stroke();
-    ctx.setLineDash([3, 17]);
-    ctx.strokeStyle = "rgba(255, 248, 220, .72)";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.restore();
+    trees.forEach(tree => {
+      if (currentLevel === levelConfigs.meadow) drawTree(tree[0], tree[1], tree[2]);
+      else drawGroveTree(tree[0], tree[1], tree[2]);
+    });
+    if (currentLevel === levelConfigs.meadow) drawMeadowPath();
+    else drawGrovePath();
 
     drawVan();
+    switches.forEach(drawEnvironmentSwitch);
     animalDetails.forEach(drawFirstAidKit);
     animalDetails.forEach(drawAnimal);
     drawRanger();
   }
 
   function drawVan() {
-    const x = 861, y = 247;
+    const { x, y } = currentLevel.van;
     ctx.save();
     ctx.translate(x, y);
     roundedRect(3, 11, 76, 38, 12, "#d5e9c2");
@@ -392,6 +588,8 @@
       drawRabbit();
     } else if (animal.type === "deer") {
       drawDeer();
+    } else if (animal.type === "owl") {
+      drawOwl();
     } else {
       drawDeer();
     }
@@ -449,6 +647,27 @@
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, -3); ctx.quadraticCurveTo(-3, 0, -5, -2); ctx.moveTo(0, -3); ctx.quadraticCurveTo(3, 0, 5, -2); ctx.stroke();
     drawBandage(10, 12, -.35);
+  }
+
+  function drawOwl() {
+    ctx.fillStyle = "#986e58";
+    ctx.beginPath(); ctx.ellipse(-10, -13, 9, 13, -.15, 0, Math.PI * 2); ctx.ellipse(10, -13, 9, 13, .15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ad8161";
+    ctx.beginPath(); ctx.ellipse(0, 3, 18, 19, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f3dfb8";
+    ctx.beginPath(); ctx.ellipse(0, 7, 11, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f7e8ce";
+    ctx.beginPath(); ctx.arc(-7, -9, 8, 0, Math.PI * 2); ctx.arc(7, -9, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fffdf2";
+    ctx.beginPath(); ctx.arc(-7, -9, 5, 0, Math.PI * 2); ctx.arc(7, -9, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#485348";
+    ctx.beginPath(); ctx.arc(-7, -9, 2, 0, Math.PI * 2); ctx.arc(7, -9, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e9ae51";
+    ctx.beginPath(); ctx.moveTo(-3, -3); ctx.lineTo(3, -3); ctx.lineTo(0, 2); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#e9ae51";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-6, 20); ctx.lineTo(-8, 23); ctx.moveTo(6, 20); ctx.lineTo(8, 23); ctx.stroke();
+    drawBandage(10, 10, .45);
   }
 
   function drawDeer() {
@@ -562,6 +781,54 @@
     timerCard.classList.toggle("is-low", remainingSeconds <= 30);
   }
 
+  function chooseLevel(levelId) {
+    currentLevel = levelConfigs[levelId];
+    if (!currentLevel) return;
+    animalDetails = currentLevel.animals;
+    trees = currentLevel.trees;
+    bushes = currentLevel.bushes;
+    rocks = currentLevel.rocks;
+    flowers = currentLevel.flowers;
+    switches = currentLevel.switches;
+    ranger = { ...currentLevel.start };
+    animalDetails.forEach(animal => { animal.found = false; });
+    switches.forEach(environmentSwitch => { environmentSwitch.active = false; });
+    rescued = 0;
+    score = 0;
+    remainingSeconds = missionDurationSeconds;
+    nearbyTarget = null;
+    complete = false;
+    started = false;
+    keys.clear();
+    counter.textContent = "0";
+    treatedTotal.textContent = ` of ${animalDetails.length} treated`;
+    scoreDisplay.textContent = "0";
+    updateTimerDisplay();
+    firstAidButton.disabled = true;
+    firstAidButton.textContent = "🩹 Interact";
+    message.textContent = currentLevel.mission;
+    tip.textContent = "Find each animal and bring them to the van!";
+    tip.classList.add("is-hidden");
+    levelEyebrow.textContent = currentLevel.eyebrow;
+    levelSubtitle.textContent = currentLevel.subtitle;
+    startBadge.textContent = `🌲  ${currentLevel.eyebrow}`;
+    startCopy.textContent = currentLevel.startCopy;
+    canvas.setAttribute("aria-label", `${currentLevel.eyebrow}. Help ${currentLevel.animalsLabel}, give them first aid, then reach the rescue van.`);
+    levelButtons.forEach(button => {
+      const selected = button.dataset.level === levelId;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    switchInstructions.forEach(instruction => { instruction.hidden = levelId !== "grove"; });
+    startScreen.hidden = false;
+    startScreen.classList.remove("is-complete");
+    startTitle.textContent = "Ready, Ranger?";
+    startButton.innerHTML = "<span aria-hidden=\"true\">🌿</span> Start Rescue";
+    restartButton.hidden = true;
+    gameCard.classList.remove("is-playing");
+    drawWorld();
+  }
+
   function endMission() {
     if (!started) return;
     started = false;
@@ -580,7 +847,7 @@
 
   function checkRescues() {
     if (!complete && rescued === animalDetails.length &&
-        Math.hypot(ranger.x - 898, ranger.y - 275) < 60) {
+        Math.hypot(ranger.x - currentLevel.van.finishX, ranger.y - currentLevel.van.finishY) < 60) {
       complete = true;
       started = false;
       keys.clear();
@@ -589,22 +856,31 @@
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
       startScreen.hidden = false;
       startScreen.classList.add("is-complete");
-      startTitle.textContent = "You’re a wildlife hero!";
-      startCopy.textContent = "Both forest friends are safe and sound. Ready for another adventure?";
-      startButton.textContent = "Play Again";
+      startTitle.textContent = currentLevel === levelConfigs.meadow ? "Level 1 complete!" : "You’re a wildlife hero!";
+      startCopy.textContent = currentLevel === levelConfigs.meadow
+        ? "The meadow friends are safe! Ready to explore Twilight Grove?"
+        : "All three grove friends are safe and sound. Ready to play again?";
+      startButton.textContent = currentLevel === levelConfigs.meadow ? "Play Level 2" : "Play Again";
     } else if (rescued === animalDetails.length && !complete) {
       message.textContent = "First aid done! Take everyone to the rescue van!";
     }
   }
 
-  function getNearbyAnimal() {
+  function getNearbyTarget() {
     let nearest = null;
-    let nearestDistance = 50;
+    let nearestDistance = 52;
     for (const animal of animalDetails) {
       if (animal.found) continue;
       const distance = Math.hypot(ranger.x - animal.x, ranger.y - animal.y);
       if (distance < nearestDistance) {
-        nearest = animal;
+        nearest = { type: "animal", item: animal };
+        nearestDistance = distance;
+      }
+    }
+    for (const environmentSwitch of switches) {
+      const distance = Math.hypot(ranger.x - environmentSwitch.x, ranger.y - environmentSwitch.y);
+      if (distance < nearestDistance) {
+        nearest = { type: "switch", item: environmentSwitch };
         nearestDistance = distance;
       }
     }
@@ -612,42 +888,60 @@
   }
 
   function updateNearbyPrompt() {
-    const animal = getNearbyAnimal();
-    firstAidButton.disabled = !started || !animal;
-    if (animal === nearbyAnimal) {
-      if (!animal) tip.classList.add("is-hidden");
+    const target = getNearbyTarget();
+    firstAidButton.disabled = !started || !target;
+    firstAidButton.textContent = target && target.type === "switch" ? "✨ Switch" : "🩹 Interact";
+    if (target && nearbyTarget && target.type === nearbyTarget.type && target.item === nearbyTarget.item) {
       return;
     }
 
-    nearbyAnimal = animal;
-    if (animal) {
-      const prompt = `Press E to give the ${animal.name} first aid!`;
+    nearbyTarget = target;
+    if (target && target.type === "animal") {
+      const prompt = `Press E to give the ${target.item.name} first aid!`;
+      message.textContent = prompt;
+      tip.textContent = prompt;
+      tip.classList.remove("is-hidden");
+    } else if (target && target.type === "switch") {
+      const action = target.item.active ? "turn off" : "turn on";
+      const prompt = `Press E to ${action} ${target.item.name.toLowerCase()}!`;
       message.textContent = prompt;
       tip.textContent = prompt;
       tip.classList.remove("is-hidden");
     } else {
       message.textContent = rescued === animalDetails.length
         ? "First aid done! Take everyone to the rescue van!"
-        : "Find both animals and give them first aid!";
+        : currentLevel.mission;
       tip.classList.add("is-hidden");
     }
   }
 
-  function giveFirstAidToNearbyAnimal() {
+  function interactWithNearbyTarget() {
     if (!started) return;
-    const animal = getNearbyAnimal();
-    if (!animal) {
-      announce("Move close to an animal to give first aid!");
+    const target = getNearbyTarget();
+    if (!target) {
+      announce("Move close to an animal or grove switch to interact!");
       return;
     }
 
+    if (target.type === "switch") {
+      target.item.active = !target.item.active;
+      const state = target.item.active ? "on" : "off";
+      nearbyTarget = null;
+      drawWorld();
+      announce(`${target.item.name} are ${state}! The walking paths stay open.`);
+      updateNearbyPrompt();
+      return;
+    }
+
+    const animal = target.item;
     animal.found = true;
     rescued += 1;
     score += pointsPerTreatment;
-    nearbyAnimal = null;
+    nearbyTarget = null;
     counter.textContent = String(rescued);
     scoreDisplay.textContent = String(score);
     firstAidButton.disabled = true;
+    firstAidButton.textContent = "🩹 Interact";
     announce(`First aid complete! ${animal.name} feels better! +${pointsPerTreatment} points!`);
     if (rescued === animalDetails.length) {
       message.textContent = "First aid done! Take everyone to the rescue van!";
@@ -712,25 +1006,27 @@
   }
 
   function restart() {
-    ranger = { x: 95, y: 270 };
+    ranger = { ...currentLevel.start };
     rescued = 0;
     score = 0;
     remainingSeconds = missionDurationSeconds;
-    nearbyAnimal = null;
+    nearbyTarget = null;
     complete = false;
     started = true;
     animalDetails.forEach(animal => { animal.found = false; });
+    switches.forEach(environmentSwitch => { environmentSwitch.active = false; });
     counter.textContent = "0";
     scoreDisplay.textContent = "0";
     updateTimerDisplay();
     firstAidButton.disabled = true;
-    message.textContent = "Give both animals first aid and take them to the rescue van!";
+    firstAidButton.textContent = "🩹 Interact";
+    message.textContent = currentLevel.mission;
     tip.textContent = "Find each animal and bring them to the van!";
     tip.classList.remove("is-hidden");
     startScreen.hidden = true;
     startScreen.classList.remove("is-complete");
     startTitle.textContent = "Ready, Ranger?";
-    startCopy.textContent = "Give both animal friends first aid, then guide them to the safe van.";
+    startCopy.textContent = currentLevel.startCopy;
     startButton.innerHTML = "<span aria-hidden=\"true\">🌿</span> Start Rescue";
     restartButton.hidden = false;
     gameCard.classList.add("is-playing");
@@ -744,7 +1040,7 @@
       if (started) keys.add(key);
     } else if (key === "e" && started && !event.repeat) {
       event.preventDefault();
-      giveFirstAidToNearbyAnimal();
+      interactWithNearbyTarget();
     }
   });
   document.addEventListener("keyup", event => {
@@ -753,8 +1049,12 @@
   });
   window.addEventListener("blur", () => keys.clear());
   restartButton.addEventListener("click", restart);
-  startButton.addEventListener("click", restart);
-  firstAidButton.addEventListener("click", giveFirstAidToNearbyAnimal);
+  startButton.addEventListener("click", () => {
+    if (complete && currentLevel === levelConfigs.meadow) chooseLevel("grove");
+    restart();
+  });
+  firstAidButton.addEventListener("click", interactWithNearbyTarget);
+  levelButtons.forEach(button => button.addEventListener("click", () => chooseLevel(button.dataset.level)));
 
   touchButtons.forEach(button => {
     const keyByDirection = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
@@ -772,7 +1072,7 @@
   });
 
   window.addEventListener("resize", drawWorld);
-  drawWorld();
+  chooseLevel("meadow");
   animationId = window.requestAnimationFrame(frame);
   window.addEventListener("pagehide", () => window.cancelAnimationFrame(animationId));
 })();

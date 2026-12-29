@@ -21,14 +21,14 @@
     <section class="game-card" aria-labelledby="game-title">
       <div class="game-heading">
         <div>
-          <p class="eyebrow">LEVEL 1 · RIVER MEADOW</p>
+          <p class="eyebrow" id="level-eyebrow">LEVEL 1 · RIVER MEADOW</p>
           <h1 id="game-title">Wildlife Rescue</h1>
-          <p class="subtitle">Help the bunny and deer, then reach the rescue van.</p>
+          <p class="subtitle" id="level-subtitle">Help the bunny and deer, then reach the rescue van.</p>
         </div>
         <div class="game-stats">
           <div class="rescue-counter" aria-live="polite">
             <span class="counter-icon" aria-hidden="true">💚</span>
-            <span><strong id="treated-count">0</strong><small> of 2 treated</small></span>
+            <span><strong id="treated-count">0</strong><small id="treated-total"> of 2 treated</small></span>
           </div>
           <div class="score-card" aria-label="Score">
             <span class="score-icon" aria-hidden="true">⭐</span>
@@ -48,10 +48,14 @@
         <div class="scene-tip is-hidden" id="scene-tip" role="status">Find each animal and bring them to the van!</div>
         <section class="start-screen" id="start-screen" aria-labelledby="start-title">
           <div class="start-panel">
-            <span class="start-badge" aria-hidden="true">🌼 &nbsp; LEVEL 1 · RIVER MEADOW</span>
+            <span class="start-badge" id="start-badge" aria-hidden="true">🌼 &nbsp; LEVEL 1 · RIVER MEADOW</span>
             <h2 id="start-title">Ready, Ranger?</h2>
             <p class="start-copy" id="start-copy">Give both animal friends first aid, then guide them to the safe van.</p>
-            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.</span><span class="mobile-instructions">Move with arrows. Tap First Aid when close to an animal.</span></p>
+            <div class="level-picker" role="group" aria-label="Choose a rescue level">
+              <button class="level-choice is-selected" type="button" data-level="meadow" aria-pressed="true">1 · River Meadow</button>
+              <button class="level-choice" type="button" data-level="grove" aria-pressed="false">2 · Twilight Grove</button>
+            </div>
+            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.<span class="switch-instruction" hidden> Press <kbd>E</kbd> near a switch to change scenery; trails stay open.</span></span><span class="mobile-instructions">Move with arrows. Tap Interact near an animal.<span class="switch-instruction" hidden> Tap near a switch to change scenery; trails stay open.</span></span></p>
             <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
           </div>
         </section>
@@ -60,7 +64,7 @@
       <div class="game-footer">
         <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Give the bunny and deer first aid, then take them to the van!</span></div>
         <div class="footer-controls">
-          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / first aid</span></div>
+          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / interact</span></div>
           <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission" hidden>↻ <span>Start over</span></button>
         </div>
       </div>
@@ -71,7 +75,7 @@
           <button type="button" data-move="down" aria-label="Move down">↓</button>
           <button type="button" data-move="right" aria-label="Move right">→</button>
         </div>
-        <button class="first-aid-touch-button" id="first-aid-touch-button" type="button" aria-label="Give first aid to nearby animal" disabled>🩹 First Aid</button>
+        <button class="first-aid-touch-button" id="first-aid-touch-button" type="button" aria-label="Interact with nearby animal or environment switch" disabled>🩹 Interact</button>
       </div>
     </section>
     <footer class="page-footer">Be kind. Be curious. Help wildlife thrive. <span aria-hidden="true">🐾</span></footer>
