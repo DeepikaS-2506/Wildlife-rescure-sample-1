@@ -25,6 +25,14 @@
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
     [615, 110, .94], [852, 355, 1.08], [893, 113, .8], [79, 376, .77]
   ];
+  const flowers = [
+    [137, 196, "#ffdf63"], [205, 319, "#ff8ba4"], [315, 268, "#f7f1df"],
+    [288, 421, "#ffcf5e"], [363, 212, "#f39ac5"], [433, 115, "#ffed79"],
+    [474, 245, "#fff5dc"], [644, 198, "#f58cac"], [682, 362, "#ffda62"],
+    [796, 277, "#fff1bd"], [825, 197, "#ff95ad"], [785, 425, "#f8f2d5"],
+    [131, 344, "#f28eb0"], [336, 359, "#ffe56b"], [711, 112, "#fff1bd"],
+    [769, 382, "#ff99ae"], [462, 433, "#f6f0dc"], [230, 114, "#ff9bb0"]
+  ];
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
   let complete = false;
@@ -43,49 +51,178 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
-    ctx.fillStyle = "#956f4e";
-    ctx.fillRect(-6, 8, 12, 27);
-    ctx.fillStyle = "#78a869";
-    ctx.beginPath(); ctx.arc(0, -4, 25, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#91bc78";
-    ctx.beginPath(); ctx.arc(-10, -12, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#a9cb88";
-    ctx.beginPath(); ctx.arc(8, -8, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(54, 100, 54, .12)";
+    ctx.beginPath(); ctx.ellipse(1, 25, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8b6045";
+    ctx.beginPath(); ctx.moveTo(-7, 7); ctx.lineTo(-5, 33); ctx.lineTo(7, 33); ctx.lineTo(6, 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#a97a53";
+    ctx.beginPath(); ctx.moveTo(-2, 14); ctx.lineTo(-1, 31); ctx.lineTo(2, 31); ctx.lineTo(1, 14); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#4e914f";
+    ctx.beginPath(); ctx.arc(0, -3, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#64a958";
+    ctx.beginPath(); ctx.arc(-12, -12, 15, 0, Math.PI * 2); ctx.arc(12, -10, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#83bd62";
+    ctx.beginPath(); ctx.arc(-5, -17, 12, 0, Math.PI * 2); ctx.arc(11, -3, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#b0d46b";
+    ctx.beginPath(); ctx.arc(-10, -21, 4, 0, Math.PI * 2); ctx.arc(6, -13, 3, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
+  }
+
+  function drawCloud(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(255, 255, 239, .72)";
+    ctx.beginPath();
+    ctx.ellipse(0, 7, 34, 10, 0, 0, Math.PI * 2);
+    ctx.arc(-15, 1, 12, Math.PI, 0);
+    ctx.arc(0, -5, 17, Math.PI, 0);
+    ctx.arc(16, 1, 12, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRiver() {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(567, -24);
+    ctx.bezierCurveTo(500, 60, 626, 118, 570, 202);
+    ctx.bezierCurveTo(511, 282, 625, 323, 554, 399);
+    ctx.bezierCurveTo(500, 470, 576, 511, 520, 564);
+    ctx.strokeStyle = "#a8cf87";
+    ctx.lineWidth = 94;
+    ctx.stroke();
+    ctx.strokeStyle = "#61c5c0";
+    ctx.lineWidth = 78;
+    ctx.stroke();
+    ctx.strokeStyle = "#8bd9d1";
+    ctx.lineWidth = 53;
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 255, 228, .73)";
+    ctx.lineWidth = 3;
+    [[538, 72], [589, 157], [540, 229], [589, 355], [532, 451]].forEach(([x, y], i) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 13, y - 5, x + 26, y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + 32, y - (i % 2 ? 9 : 12), 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 228, .7)";
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawBridge() {
+    ctx.save();
+    ctx.translate(565, 294);
+    ctx.fillStyle = "rgba(61, 80, 52, .18)";
+    ctx.beginPath(); ctx.ellipse(0, 24, 75, 12, 0, 0, Math.PI * 2); ctx.fill();
+    roundedRect(-73, -19, 146, 39, 10, "#805a3b");
+    roundedRect(-68, -19, 136, 31, 8, "#c88a50");
+    for (let x = -56; x <= 56; x += 22) {
+      ctx.fillStyle = x % 2 ? "#e5ae69" : "#d99b59";
+      ctx.fillRect(x, -16, 3, 25);
+    }
+    ctx.strokeStyle = "#91613d";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-70, -13); ctx.lineTo(70, -13); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-70, 8); ctx.lineTo(70, 8); ctx.stroke();
+    ctx.fillStyle = "#73954e";
+    [[-65, -12], [65, -12], [-65, 8], [65, 8]].forEach(([x, y]) => {
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawFlower(x, y, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = "#5f9a52";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 3); ctx.lineTo(0, 13); ctx.stroke();
+    ctx.fillStyle = "#7aaa54";
+    ctx.beginPath(); ctx.ellipse(-4, 8, 4, 2, -.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = color;
+    for (let petal = 0; petal < 5; petal += 1) {
+      const angle = petal * Math.PI * 2 / 5;
+      ctx.beginPath();
+      ctx.arc(Math.cos(angle) * 4, Math.sin(angle) * 4, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#f4c64d";
+    ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGrassTuft(x, y, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x - 5, y); ctx.quadraticCurveTo(x - 7, y - 7, x - 8, y - 9);
+    ctx.moveTo(x, y); ctx.quadraticCurveTo(x, y - 8, x + 1, y - 12);
+    ctx.moveTo(x + 4, y); ctx.quadraticCurveTo(x + 7, y - 6, x + 9, y - 8);
+    ctx.stroke();
   }
 
   function drawWorld() {
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#dcecc7";
+    const meadow = ctx.createLinearGradient(0, 0, 0, height);
+    meadow.addColorStop(0, "#a9d77c");
+    meadow.addColorStop(.52, "#b8df86");
+    meadow.addColorStop(1, "#9ed073");
+    ctx.fillStyle = meadow;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.fillStyle = "#e7f0d7";
+    ctx.fillStyle = "#a4cf78";
     ctx.beginPath();
-    ctx.ellipse(476, 266, 407, 222, 0, 0, Math.PI * 2);
+    ctx.ellipse(80, 74, 240, 102, -.08, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#eff3df";
+    ctx.fillStyle = "#b2da80";
     ctx.beginPath();
-    ctx.ellipse(485, 276, 350, 176, 0, 0, Math.PI * 2);
+    ctx.ellipse(910, 468, 248, 105, -.15, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.fillStyle = "#ffdc75";
+    ctx.beginPath(); ctx.arc(818, 63, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255, 239, 177, .45)";
+    ctx.beginPath(); ctx.arc(818, 63, 38, 0, Math.PI * 2); ctx.fill();
+    drawCloud(198, 55, .8);
+    drawCloud(700, 91, .62);
+
+    ctx.fillStyle = "rgba(255, 246, 184, .24)";
+    ctx.beginPath();
+    ctx.ellipse(320, 260, 335, 195, -.04, 0, Math.PI * 2);
+    ctx.fill();
+    drawRiver();
+    drawBridge();
+
+    const grassTufts = [
+      [111, 252, "#6eaa52"], [228, 390, "#81b854"], [301, 144, "#72aa4f"],
+      [350, 308, "#72a84e"], [420, 182, "#77ad50"], [474, 351, "#75aa4f"],
+      [656, 252, "#71a74e"], [708, 306, "#80b651"], [803, 148, "#6ca34b"],
+      [825, 318, "#74aa50"], [280, 475, "#79ae51"], [116, 434, "#7bb154"]
+    ];
+    grassTufts.forEach(([x, y, color]) => drawGrassTuft(x, y, color));
+    flowers.forEach(([x, y, color]) => drawFlower(x, y, color));
+    trees.forEach(tree => drawTree(tree[0], tree[1], tree[2]));
 
     ctx.save();
     ctx.setLineDash([3, 10]);
     ctx.lineCap = "round";
-    ctx.strokeStyle = "#c2d3a9";
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255, 247, 201, .86)";
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(100, 270); ctx.bezierCurveTo(170, 270, 180, 174, 254, 174);
     ctx.moveTo(254, 174); ctx.bezierCurveTo(375, 174, 408, 374, 512, 374);
     ctx.moveTo(512, 374); ctx.bezierCurveTo(625, 374, 632, 168, 744, 168);
     ctx.stroke();
     ctx.restore();
-
-    trees.forEach(tree => drawTree(tree[0], tree[1], tree[2]));
-
-    ctx.fillStyle = "#b8d2a0";
-    [[210, 305], [322, 267], [561, 194], [663, 340], [808, 244], [442, 210], [307, 400]].forEach(([x, y], i) => {
-      ctx.beginPath(); ctx.arc(x, y, i % 2 ? 3 : 2, 0, Math.PI * 2); ctx.fill();
-    });
 
     drawVan();
     animalDetails.forEach(drawAnimal);
