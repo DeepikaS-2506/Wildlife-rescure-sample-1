@@ -16,10 +16,10 @@
   const height = canvas.height;
   const keys = new Set();
   const directions = {
-    ArrowUp: [0, -1], w: [0, -1],
-    ArrowDown: [0, 1], s: [0, 1],
-    ArrowLeft: [-1, 0], a: [-1, 0],
-    ArrowRight: [1, 0], d: [1, 0]
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0]
   };
   const animalDetails = [
     { name: "Bunny", emoji: "🐰", x: 254, y: 174, color: "#fff2ce", found: false },
