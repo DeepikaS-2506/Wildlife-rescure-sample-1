@@ -101,6 +101,34 @@
         { name: "Mushroom lights", x: 332, y: 314, effect: "mushrooms", active: false },
         { name: "Fireflies", x: 778, y: 252, effect: "fireflies", active: false }
       ]
+    },
+    snow: {
+      eyebrow: "LEVEL 3 · SNOWY PINE TRAIL",
+      subtitle: "Help the fox, owl, and turtle along the snowy forest trail.",
+      animalsLabel: "fox, owl, and turtle",
+      startCopy: "Give three winter friends first aid, then follow the snowy trail to the rescue van.",
+      mission: "Rescue the fox, owl, and turtle, then reach the van!",
+      start: { x: 72, y: 455 },
+      van: { x: 845, y: 414, finishX: 882, finishY: 440 },
+      animals: [
+        { name: "Snow fox", type: "fox", x: 220, y: 175, kitX: 176, kitY: 145, color: "#ffe1d1", found: false },
+        { name: "Little owl", type: "owl", x: 460, y: 360, kitX: 418, kitY: 331, color: "#e5dcff", found: false },
+        { name: "Turtle", type: "turtle", x: 710, y: 170, kitX: 752, kitY: 141, color: "#d8f0d0", found: false }
+      ],
+      trees: [
+        [70, 100, .98], [250, 70, .85], [420, 90, .92], [700, 74, .94],
+        [900, 115, .88], [930, 260, .84], [80, 285, .86], [325, 484, .88],
+        [550, 500, .83], [765, 450, .9]
+      ],
+      bushes: [
+        [132, 82, .78], [335, 108, .75], [580, 92, .8], [842, 99, .77],
+        [928, 375, .82], [185, 477, .76], [440, 470, .8], [598, 472, .75], [42, 300, .78]
+      ],
+      rocks: [
+        [36, 220, .8], [345, 122, .76], [570, 470, .82], [939, 132, .78]
+      ],
+      flowers: [],
+      switches: []
     }
   };
   let currentLevel = levelConfigs.meadow;
@@ -285,6 +313,60 @@
     ctx.restore();
   }
 
+  function drawSnowPine(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(57, 91, 103, .14)";
+    ctx.beginPath(); ctx.ellipse(0, 30, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#795c48";
+    ctx.fillRect(-5, 5, 10, 30);
+    for (let tier = 0; tier < 3; tier += 1) {
+      const top = -34 + tier * 20;
+      const halfWidth = 19 + tier * 8;
+      ctx.fillStyle = tier % 2 ? "#3c756c" : "#32675f";
+      ctx.beginPath();
+      ctx.moveTo(0, top);
+      ctx.lineTo(-halfWidth, top + 32);
+      ctx.lineTo(halfWidth, top + 32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#eff8f5";
+      ctx.beginPath();
+      ctx.moveTo(0, top);
+      ctx.lineTo(-halfWidth * .72, top + 23);
+      ctx.lineTo(-halfWidth * .25, top + 18);
+      ctx.lineTo(0, top + 24);
+      ctx.lineTo(halfWidth * .32, top + 17);
+      ctx.lineTo(halfWidth * .69, top + 23);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawSnowBush(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(73, 110, 117, .14)";
+    ctx.beginPath(); ctx.ellipse(0, 11, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#4b8177";
+    ctx.beginPath();
+    ctx.arc(-15, 2, 12, 0, Math.PI * 2);
+    ctx.arc(-3, -5, 14, 0, Math.PI * 2);
+    ctx.arc(11, -3, 13, 0, Math.PI * 2);
+    ctx.arc(20, 3, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f3f8f2";
+    ctx.beginPath();
+    ctx.ellipse(-4, -12, 10, 4, -.1, 0, Math.PI * 2);
+    ctx.ellipse(12, -9, 8, 3, .1, 0, Math.PI * 2);
+    ctx.ellipse(-19, -4, 6, 3, -.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawGroveBackground() {
     const grove = ctx.createLinearGradient(0, 0, 0, height);
     grove.addColorStop(0, "#426d64");
@@ -316,6 +398,50 @@
     ctx.strokeStyle = "rgba(209, 242, 213, .75)";
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.ellipse(510, 454, 44, 13, -.08, .1, 2.6); ctx.stroke();
+  }
+
+  function drawSnowBackground() {
+    const snow = ctx.createLinearGradient(0, 0, 0, height);
+    snow.addColorStop(0, "#b8dce7");
+    snow.addColorStop(.55, "#e5f0ec");
+    snow.addColorStop(1, "#c9e2e0");
+    ctx.fillStyle = snow;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#8eb7c1";
+    ctx.beginPath();
+    ctx.moveTo(0, 233); ctx.lineTo(128, 83); ctx.lineTo(239, 225);
+    ctx.lineTo(376, 67); ctx.lineTo(535, 234); ctx.lineTo(680, 91);
+    ctx.lineTo(831, 231); ctx.lineTo(929, 112); ctx.lineTo(960, 151);
+    ctx.lineTo(960, 340); ctx.lineTo(0, 340); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#f2f8f2";
+    [[128, 83, 239, 225], [376, 67, 535, 234], [680, 91, 831, 231], [929, 112, 960, 151]].forEach(([peakX, peakY, baseX, baseY]) => {
+      ctx.beginPath();
+      ctx.moveTo(peakX, peakY); ctx.lineTo(peakX - 28, peakY + 36);
+      ctx.lineTo(peakX - 5, peakY + 30); ctx.lineTo(peakX + 13, peakY + 49);
+      ctx.lineTo(peakX + 31, peakY + 36); ctx.lineTo(baseX, baseY);
+      ctx.closePath(); ctx.fill();
+    });
+
+    ctx.fillStyle = "rgba(255, 255, 248, .66)";
+    ctx.beginPath(); ctx.ellipse(52, 382, 270, 93, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(912, 357, 270, 104, .1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff1bd";
+    ctx.beginPath(); ctx.arc(815, 73, 25, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255, 241, 189, .28)";
+    ctx.beginPath(); ctx.arc(815, 73, 43, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "rgba(111, 178, 191, .65)";
+    ctx.beginPath(); ctx.ellipse(493, 102, 91, 27, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(231, 248, 249, .85)";
+    ctx.beginPath(); ctx.ellipse(493, 98, 79, 20, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(143, 192, 198, .8)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(493, 98, 48, 9, -.08, .2, 2.8); ctx.stroke();
+    [[158, 53], [305, 137], [594, 53], [749, 163], [890, 205], [58, 191], [842, 412], [484, 270]].forEach(([x, y], i) => {
+      ctx.fillStyle = i % 2 ? "rgba(255, 255, 255, .86)" : "rgba(255, 255, 248, .65)";
+      ctx.beginPath(); ctx.arc(x, y, i % 3 === 0 ? 2 : 1.4, 0, Math.PI * 2); ctx.fill();
+    });
   }
 
   function drawMushrooms(lightsOn) {
@@ -388,6 +514,32 @@
     ctx.stroke();
     ctx.setLineDash([3, 17]);
     ctx.strokeStyle = "rgba(255, 249, 218, .72)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSnowPath() {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(72, 455);
+    ctx.bezierCurveTo(95, 348, 148, 225, 220, 175);
+    ctx.bezierCurveTo(304, 119, 388, 321, 460, 360);
+    ctx.bezierCurveTo(560, 412, 639, 225, 710, 170);
+    ctx.bezierCurveTo(798, 104, 848, 321, 882, 440);
+    ctx.strokeStyle = "#9bb9c0";
+    ctx.lineWidth = 72;
+    ctx.stroke();
+    ctx.strokeStyle = "#e4ece8";
+    ctx.lineWidth = 64;
+    ctx.stroke();
+    ctx.strokeStyle = "#fff8e4";
+    ctx.lineWidth = 52;
+    ctx.stroke();
+    ctx.setLineDash([3, 18]);
+    ctx.strokeStyle = "rgba(157, 193, 197, .78)";
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.restore();
@@ -509,10 +661,12 @@
       ctx.beginPath(); ctx.ellipse(320, 260, 335, 195, -.04, 0, Math.PI * 2); ctx.fill();
       drawRiver();
       drawBridge();
-    } else {
+    } else if (currentLevel === levelConfigs.grove) {
       drawGroveBackground();
       drawMushrooms(switches[0].active);
       drawFireflies(switches[1].active);
+    } else {
+      drawSnowBackground();
     }
 
     const meadowTufts = [
@@ -525,17 +679,24 @@
       [125, 275, "#a7c58c"], [303, 185, "#b2cb91"], [384, 356, "#9dbd8b"],
       [522, 255, "#b5d098"], [627, 425, "#a8c68a"], [810, 325, "#b0c88e"]
     ];
-    const grassTufts = currentLevel === levelConfigs.meadow ? meadowTufts : groveTufts;
-    bushes.forEach(bush => drawBush(bush[0], bush[1], bush[2]));
+    const grassTufts = currentLevel === levelConfigs.meadow
+      ? meadowTufts
+      : currentLevel === levelConfigs.grove ? groveTufts : [];
+    bushes.forEach(bush => {
+      if (currentLevel === levelConfigs.snow) drawSnowBush(bush[0], bush[1], bush[2]);
+      else drawBush(bush[0], bush[1], bush[2]);
+    });
     rocks.forEach(rock => drawRock(rock[0], rock[1], rock[2]));
     grassTufts.forEach(([x, y, color]) => drawGrassTuft(x, y, color));
     flowers.forEach(([x, y, color]) => drawFlower(x, y, color));
     trees.forEach(tree => {
       if (currentLevel === levelConfigs.meadow) drawTree(tree[0], tree[1], tree[2]);
-      else drawGroveTree(tree[0], tree[1], tree[2]);
+      else if (currentLevel === levelConfigs.grove) drawGroveTree(tree[0], tree[1], tree[2]);
+      else drawSnowPine(tree[0], tree[1], tree[2]);
     });
     if (currentLevel === levelConfigs.meadow) drawMeadowPath();
-    else drawGrovePath();
+    else if (currentLevel === levelConfigs.grove) drawGrovePath();
+    else drawSnowPath();
 
     drawVan();
     switches.forEach(drawEnvironmentSwitch);
@@ -590,6 +751,10 @@
       drawDeer();
     } else if (animal.type === "owl") {
       drawOwl();
+    } else if (animal.type === "fox") {
+      drawFox();
+    } else if (animal.type === "turtle") {
+      drawTurtle();
     } else {
       drawDeer();
     }
@@ -668,6 +833,63 @@
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(-6, 20); ctx.lineTo(-8, 23); ctx.moveTo(6, 20); ctx.lineTo(8, 23); ctx.stroke();
     drawBandage(10, 10, .45);
+  }
+
+  function drawFox() {
+    ctx.fillStyle = "#d77846";
+    ctx.beginPath();
+    ctx.moveTo(8, 8);
+    ctx.quadraticCurveTo(22, 3, 21, 17);
+    ctx.quadraticCurveTo(14, 24, 5, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#fff1df";
+    ctx.beginPath(); ctx.arc(17, 15, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#c96b3d";
+    ctx.beginPath(); ctx.ellipse(0, 10, 15, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f4c38f";
+    ctx.beginPath(); ctx.ellipse(-8, 18, 3, 5, -.2, 0, Math.PI * 2); ctx.ellipse(8, 18, 3, 5, .2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#d77846";
+    ctx.beginPath();
+    ctx.moveTo(-12, -14); ctx.lineTo(-14, -29); ctx.lineTo(-4, -20);
+    ctx.lineTo(3, -21); ctx.lineTo(14, -29); ctx.lineTo(12, -13);
+    ctx.arc(0, -8, 14, 0, Math.PI);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#f2b2a1";
+    ctx.beginPath(); ctx.moveTo(-11, -19); ctx.lineTo(-12, -25); ctx.lineTo(-7, -21); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(7, -21); ctx.lineTo(12, -25); ctx.lineTo(11, -19); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#fff3e1";
+    ctx.beginPath(); ctx.ellipse(0, -4, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#37443b";
+    ctx.beginPath(); ctx.arc(-5, -10, 1.5, 0, Math.PI * 2); ctx.arc(5, -10, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#69483c";
+    ctx.beginPath(); ctx.arc(0, -5, 2, 0, Math.PI * 2); ctx.fill();
+    drawBandage(-10, 11, -.4);
+  }
+
+  function drawTurtle() {
+    ctx.fillStyle = "#719f62";
+    ctx.beginPath(); ctx.ellipse(0, 9, 18, 13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#4d8052";
+    ctx.beginPath(); ctx.ellipse(0, 5, 15, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#9dc47b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-12, 4); ctx.lineTo(12, 4); ctx.moveTo(0, -6); ctx.lineTo(0, 16);
+    ctx.moveTo(-8, -3); ctx.lineTo(-5, 13); ctx.moveTo(8, -3); ctx.lineTo(5, 13); ctx.stroke();
+    ctx.fillStyle = "#76a96a";
+    ctx.beginPath();
+    ctx.arc(-14, 18, 4, 0, Math.PI * 2); ctx.arc(14, 18, 4, 0, Math.PI * 2);
+    ctx.arc(-14, 0, 4, 0, Math.PI * 2); ctx.arc(14, 0, 4, 0, Math.PI * 2);
+    ctx.arc(0, -11, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fff9e8";
+    ctx.beginPath(); ctx.arc(-4, -13, 3, 0, Math.PI * 2); ctx.arc(4, -13, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#39463b";
+    ctx.beginPath(); ctx.arc(-4, -13, 1.2, 0, Math.PI * 2); ctx.arc(4, -13, 1.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#4c6a49";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, -8, 3, .15, Math.PI - .15); ctx.stroke();
+    drawBandage(10, 6, .35);
   }
 
   function drawDeer() {
@@ -856,11 +1078,17 @@
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
       startScreen.hidden = false;
       startScreen.classList.add("is-complete");
-      startTitle.textContent = currentLevel === levelConfigs.meadow ? "Level 1 complete!" : "You’re a wildlife hero!";
-      startCopy.textContent = currentLevel === levelConfigs.meadow
-        ? "The meadow friends are safe! Ready to explore Twilight Grove?"
-        : "All three grove friends are safe and sound. Ready to play again?";
-      startButton.textContent = currentLevel === levelConfigs.meadow ? "Play Level 2" : "Play Again";
+      const nextLevel = currentLevel === levelConfigs.meadow
+        ? { number: 2, name: "Twilight Grove" }
+        : currentLevel === levelConfigs.grove
+          ? { number: 3, name: "Snowy Pine Trail" }
+          : null;
+      const levelNumber = nextLevel ? nextLevel.number - 1 : 3;
+      startTitle.textContent = nextLevel ? `Level ${levelNumber} complete!` : "You’re a wildlife hero!";
+      startCopy.textContent = nextLevel
+        ? `Great work! Ready to explore ${nextLevel.name}?`
+        : "All three forest friends are safe and sound. Ready to play again?";
+      startButton.textContent = nextLevel ? `Play Level ${nextLevel.number}` : "Play Again";
     } else if (rescued === animalDetails.length && !complete) {
       message.textContent = "First aid done! Take everyone to the rescue van!";
     }
@@ -1051,6 +1279,7 @@
   restartButton.addEventListener("click", restart);
   startButton.addEventListener("click", () => {
     if (complete && currentLevel === levelConfigs.meadow) chooseLevel("grove");
+    else if (complete && currentLevel === levelConfigs.grove) chooseLevel("snow");
     restart();
   });
   firstAidButton.addEventListener("click", interactWithNearbyTarget);
