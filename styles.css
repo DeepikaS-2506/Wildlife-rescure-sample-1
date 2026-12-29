@@ -64,6 +64,7 @@ h1 { margin: 0; color: #234f36; font-family: Nunito, sans-serif; font-size: clam
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .start-screen { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(30, 65, 41, .24); backdrop-filter: blur(2px); }
 .start-screen[hidden] { display: none; }
+.start-screen.is-complete .start-instructions { display: none; }
 .start-panel { width: min(100%, 440px); padding: 23px 27px 24px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(255, 253, 246, .97); box-shadow: 0 15px 40px rgba(37, 67, 42, .2); text-align: center; }
 .start-badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #eff5dd; color: #63814a; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
 .start-panel h2 { margin: 11px 0 4px; color: #235336; font-family: Nunito, sans-serif; font-size: 27px; font-weight: 900; }

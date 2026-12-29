@@ -1461,15 +1461,17 @@
     started = false;
     keys.clear();
     firstAidButton.disabled = true;
-    const messageText = "Time is up! You can try the rescue mission again.";
+    const litterSummary = litter.length ? ` You picked up ${litterCleaned} of ${litter.length} pieces of litter.` : "";
+    const messageText = `Time is up! Mission failed. You rescued ${rescued} of ${animalDetails.length} animals.${litterSummary}`;
     message.textContent = messageText;
     tip.textContent = messageText;
     tip.classList.remove("is-hidden");
     startScreen.hidden = false;
     startScreen.classList.add("is-complete");
-    startTitle.textContent = "Time’s up, Ranger!";
-    startCopy.textContent = "The forest friends still need your help. Ready to try again?";
+    startTitle.textContent = "Mission failed!";
+    startCopy.textContent = `Time ran out before the rescue was finished. You helped ${rescued} of ${animalDetails.length} animals.${litterSummary} Try again when you’re ready.`;
     startButton.textContent = "Try Again";
+    restartButton.hidden = false;
   }
 
   function checkRescues() {
@@ -1484,6 +1486,7 @@
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
       startScreen.hidden = false;
       startScreen.classList.add("is-complete");
+      restartButton.hidden = false;
       const nextLevel = currentLevel === levelConfigs.meadow
         ? { number: 2, name: "Twilight Grove" }
         : currentLevel === levelConfigs.grove
@@ -1495,9 +1498,12 @@
               : null;
       const levelNumber = nextLevel ? nextLevel.number - 1 : 3;
       startTitle.textContent = nextLevel ? `Level ${levelNumber} complete!` : "You’re a wildlife hero!";
+      const completionSummary = litter.length
+        ? `All ${animalDetails.length} animals are safe, all ${litter.length} litter items are collected, and you reached the van.`
+        : "All animals are safe and you reached the rescue van.";
       startCopy.textContent = nextLevel
-        ? `Great work! Ready to explore ${nextLevel.name}?`
-        : "All of your forest friends are safe and sound. Ready to play again?";
+        ? `${completionSummary} Ready to explore ${nextLevel.name}?`
+        : `${completionSummary} Ready to play again?`;
       startButton.textContent = nextLevel ? `Play Level ${nextLevel.number}` : "Play Again";
     } else if (!complete) {
       message.textContent = getMissionProgressMessage();
