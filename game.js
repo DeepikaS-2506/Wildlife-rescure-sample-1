@@ -30,6 +30,14 @@
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
     [615, 110, .94], [852, 355, 1.08], [893, 113, .8], [79, 376, .77]
   ];
+  const bushes = [
+    [42, 220, .78], [48, 460, .86], [314, 478, .82], [447, 76, .74],
+    [676, 477, .86], [832, 452, .82], [929, 360, .8], [922, 174, .76]
+  ];
+  const rocks = [
+    [32, 332, .82], [238, 474, .86], [465, 484, .82],
+    [738, 478, .9], [936, 455, .82]
+  ];
   const flowers = [
     [137, 196, "#ffdf63"], [205, 319, "#ff8ba4"], [315, 268, "#f7f1df"],
     [288, 421, "#ffcf5e"], [363, 212, "#f39ac5"], [433, 115, "#ffed79"],
@@ -165,6 +173,68 @@
     ctx.restore();
   }
 
+  function drawBush(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(48, 82, 43, .16)";
+    ctx.beginPath(); ctx.ellipse(0, 10, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#39784b";
+    ctx.beginPath(); ctx.ellipse(0, 2, 27, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#4c9652";
+    ctx.beginPath();
+    ctx.arc(-16, 0, 12, 0, Math.PI * 2);
+    ctx.arc(-4, -7, 14, 0, Math.PI * 2);
+    ctx.arc(11, -5, 14, 0, Math.PI * 2);
+    ctx.arc(20, 2, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#79b857";
+    ctx.beginPath();
+    ctx.arc(-8, -11, 7, 0, Math.PI * 2);
+    ctx.arc(9, -10, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f4d45f";
+    ctx.beginPath(); ctx.arc(-16, 3, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f394a6";
+    ctx.beginPath(); ctx.arc(15, -1, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRock(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(53, 78, 56, .15)";
+    ctx.beginPath(); ctx.ellipse(0, 8, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+    const stone = ctx.createLinearGradient(-14, -10, 13, 9);
+    stone.addColorStop(0, "#c2b9a2");
+    stone.addColorStop(.55, "#918d7d");
+    stone.addColorStop(1, "#777d70");
+    ctx.fillStyle = stone;
+    ctx.strokeStyle = "#747d6d";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-17, 5);
+    ctx.lineTo(-14, -4);
+    ctx.lineTo(-5, -12);
+    ctx.lineTo(7, -11);
+    ctx.lineTo(16, -3);
+    ctx.lineTo(18, 5);
+    ctx.quadraticCurveTo(2, 12, -17, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "rgba(239, 230, 202, .58)";
+    ctx.beginPath();
+    ctx.moveTo(-10, -5);
+    ctx.lineTo(-4, -10);
+    ctx.lineTo(4, -9);
+    ctx.lineTo(-1, -3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawGrassTuft(x, y, color) {
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
@@ -214,6 +284,8 @@
       [656, 252, "#71a74e"], [708, 306, "#80b651"], [803, 148, "#6ca34b"],
       [825, 318, "#74aa50"], [280, 475, "#79ae51"], [116, 434, "#7bb154"]
     ];
+    bushes.forEach(bush => drawBush(bush[0], bush[1], bush[2]));
+    rocks.forEach(rock => drawRock(rock[0], rock[1], rock[2]));
     grassTufts.forEach(([x, y, color]) => drawGrassTuft(x, y, color));
     flowers.forEach(([x, y, color]) => drawFlower(x, y, color));
     trees.forEach(tree => drawTree(tree[0], tree[1], tree[2]));
