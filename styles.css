@@ -47,6 +47,12 @@ h1 { margin: 0; color: #234f36; font-family: Nunito, sans-serif; font-size: clam
 .score-details > small { display: block; color: #987b34; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
 .score-details strong { display: flex; align-items: baseline; gap: 4px; font-family: Nunito, sans-serif; font-size: 20px; line-height: 1; }
 .score-details strong small { color: #887543; font: 600 9px "DM Sans", sans-serif; }
+.timer-card { display: flex; min-width: 118px; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid #d6e8e8; border-radius: 14px; background: #eff7f5; color: #386369; }
+.timer-icon { font-size: 21px; }
+.timer-details > small { display: block; color: #648589; font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+.timer-details strong { display: block; font-family: Nunito, sans-serif; font-size: 20px; line-height: 1.05; }
+.timer-card.is-low { border-color: #efb6a7; background: #fff0eb; color: #965240; }
+.timer-card.is-low .timer-details > small { color: #a76e5f; }
 
 .scene-wrap { position: relative; overflow: hidden; border: 5px solid #e9eddb; border-radius: 16px; background: #dcecc7; }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -103,6 +109,10 @@ kbd { display: grid; width: 20px; height: 20px; place-items: center; border: 1px
   .score-details > small { font-size: 7px; }
   .score-details strong { font-size: 16px; }
   .score-details strong small { font-size: 8px; }
+  .timer-card { min-width: unset; gap: 6px; padding: 6px 8px; border-radius: 11px; }
+  .timer-icon { font-size: 16px; }
+  .timer-details > small { font-size: 7px; letter-spacing: .5px; }
+  .timer-details strong { font-size: 16px; }
   .scene-wrap { border-width: 3px; border-radius: 11px; }
   .start-screen { padding: 9px; }
   .start-panel { padding: 12px 12px 13px; border-radius: 14px; }

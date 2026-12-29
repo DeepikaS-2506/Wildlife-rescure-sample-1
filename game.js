@@ -3,6 +3,8 @@
   const ctx = canvas.getContext("2d");
   const counter = document.querySelector("#treated-count");
   const scoreDisplay = document.querySelector("#score-count");
+  const timerDisplay = document.querySelector("#countdown-timer");
+  const timerCard = document.querySelector("#timer-card");
   const message = document.querySelector("#mission-message");
   const tip = document.querySelector("#scene-tip");
   const restartButton = document.querySelector("#restart-button");
@@ -17,6 +19,7 @@
   const width = canvas.width;
   const height = canvas.height;
   const pointsPerTreatment = 100;
+  const missionDurationSeconds = 120;
   const keys = new Set();
   const directions = {
     ArrowUp: [0, -1],
@@ -52,6 +55,7 @@
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
   let score = 0;
+  let remainingSeconds = missionDurationSeconds;
   let nearbyAnimal = null;
   let complete = false;
   let started = false;
@@ -572,6 +576,30 @@
     tipTimer = window.setTimeout(() => tip.classList.add("is-hidden"), 2300);
   }
 
+  function updateTimerDisplay() {
+    const totalSeconds = Math.ceil(remainingSeconds);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = String(totalSeconds % 60).padStart(2, "0");
+    timerDisplay.textContent = `${minutes}:${seconds}`;
+    timerCard.classList.toggle("is-low", remainingSeconds <= 30);
+  }
+
+  function endMission() {
+    if (!started) return;
+    started = false;
+    keys.clear();
+    firstAidButton.disabled = true;
+    const messageText = "Time is up! You can try the rescue mission again.";
+    message.textContent = messageText;
+    tip.textContent = messageText;
+    tip.classList.remove("is-hidden");
+    startScreen.hidden = false;
+    startScreen.classList.add("is-complete");
+    startTitle.textContent = "Time’s up, Ranger!";
+    startCopy.textContent = "The forest friends still need your help. Ready to try again?";
+    startButton.textContent = "Try Again";
+  }
+
   function checkRescues() {
     if (!complete && rescued === animalDetails.length &&
         Math.hypot(ranger.x - 898, ranger.y - 275) < 60) {
@@ -695,6 +723,11 @@
   function frame(time) {
     const delta = lastTime ? time - lastTime : 16;
     lastTime = time;
+    if (started) {
+      remainingSeconds = Math.max(0, remainingSeconds - delta / 1000);
+      updateTimerDisplay();
+      if (remainingSeconds === 0) endMission();
+    }
     update(delta);
     drawWorld();
     animationId = window.requestAnimationFrame(frame);
@@ -704,12 +737,14 @@
     ranger = { x: 95, y: 270 };
     rescued = 0;
     score = 0;
+    remainingSeconds = missionDurationSeconds;
     nearbyAnimal = null;
     complete = false;
     started = true;
     animalDetails.forEach(animal => { animal.found = false; });
     counter.textContent = "0";
     scoreDisplay.textContent = "0";
+    updateTimerDisplay();
     firstAidButton.disabled = true;
     message.textContent = "Give all 3 animals first aid and take them to the rescue van!";
     tip.textContent = "Find each animal and bring them to the van!";
