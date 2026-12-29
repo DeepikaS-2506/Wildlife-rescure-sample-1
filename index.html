@@ -27,12 +27,12 @@
         </div>
         <div class="rescue-counter" aria-live="polite">
           <span class="counter-icon" aria-hidden="true">💚</span>
-          <span><strong id="rescued-count">0</strong><small> of 3 rescued</small></span>
+          <span><strong id="treated-count">0</strong><small> of 3 treated</small></span>
         </div>
       </div>
 
       <div class="scene-wrap">
-        <canvas id="game-canvas" width="960" height="540" aria-label="Forest rescue game. Guide the wildlife ranger with the arrow keys to find three animals and reach the rescue van.">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Forest rescue game. Guide the wildlife ranger with the arrow keys, give three animals first aid, and take them to the rescue van.">
           Your browser does not support the game canvas.
         </canvas>
         <div class="scene-tip is-hidden" id="scene-tip" role="status">Find each animal and bring them to the van!</div>
@@ -40,17 +40,17 @@
           <div class="start-panel">
             <span class="start-badge" aria-hidden="true">🌼 &nbsp; FOREST RESCUE MISSION</span>
             <h2 id="start-title">Ready, Ranger?</h2>
-            <p class="start-copy" id="start-copy">Rescue all 3 animal friends and guide them to the safe van.</p>
-            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to rescue an animal.</span><span class="mobile-instructions">Move with arrows. Tap Rescue when close to an animal.</span></p>
+            <p class="start-copy" id="start-copy">Give all 3 animal friends first aid, then guide them to the safe van.</p>
+            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.</span><span class="mobile-instructions">Move with arrows. Tap First Aid when close to an animal.</span></p>
             <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
           </div>
         </section>
       </div>
 
       <div class="game-footer">
-        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Your mission: rescue 3 forest friends!</span></div>
+        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Give 3 forest friends first aid, then take them to the van!</span></div>
         <div class="footer-controls">
-          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / rescue</span></div>
+          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / first aid</span></div>
           <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission" hidden>↻ <span>Start over</span></button>
         </div>
       </div>
@@ -61,7 +61,7 @@
           <button type="button" data-move="down" aria-label="Move down">↓</button>
           <button type="button" data-move="right" aria-label="Move right">→</button>
         </div>
-        <button class="rescue-touch-button" id="rescue-touch-button" type="button" aria-label="Rescue nearby animal" disabled>💚 Rescue!</button>
+        <button class="first-aid-touch-button" id="first-aid-touch-button" type="button" aria-label="Give first aid to nearby animal" disabled>🩹 First Aid</button>
       </div>
     </section>
     <footer class="page-footer">Be kind. Be curious. Help wildlife thrive. <span aria-hidden="true">🐾</span></footer>

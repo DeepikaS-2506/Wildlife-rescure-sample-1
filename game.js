@@ -1,7 +1,7 @@
 (() => {
   const canvas = document.querySelector("#game-canvas");
   const ctx = canvas.getContext("2d");
-  const counter = document.querySelector("#rescued-count");
+  const counter = document.querySelector("#treated-count");
   const message = document.querySelector("#mission-message");
   const tip = document.querySelector("#scene-tip");
   const restartButton = document.querySelector("#restart-button");
@@ -10,7 +10,7 @@
   const startTitle = document.querySelector("#start-title");
   const startCopy = document.querySelector("#start-copy");
   const startButton = document.querySelector("#start-button");
-  const rescueButton = document.querySelector("#rescue-touch-button");
+  const firstAidButton = document.querySelector("#first-aid-touch-button");
   const touchButtons = document.querySelectorAll("[data-move]");
 
   const width = canvas.width;
@@ -23,9 +23,9 @@
     ArrowRight: [1, 0]
   };
   const animalDetails = [
-    { name: "Bunny", type: "rabbit", x: 274, y: 154, color: "#fff2ce", found: false },
-    { name: "Deer fawn", type: "deer", x: 490, y: 396, color: "#ffe2c9", found: false },
-    { name: "Little bird", type: "bird", x: 769, y: 145, color: "#f4e4cc", found: false }
+    { name: "Bunny", type: "rabbit", x: 274, y: 154, kitX: 317, kitY: 153, color: "#fff2ce", found: false },
+    { name: "Deer fawn", type: "deer", x: 490, y: 396, kitX: 443, kitY: 421, color: "#ffe2c9", found: false },
+    { name: "Little bird", type: "bird", x: 769, y: 145, kitX: 812, kitY: 109, color: "#f4e4cc", found: false }
   ];
   const trees = [
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
@@ -61,6 +61,26 @@
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, radius);
     ctx.fill();
+  }
+
+  function drawFirstAidKit(animal) {
+    if (animal.found) return;
+    ctx.save();
+    ctx.translate(animal.kitX, animal.kitY);
+    ctx.fillStyle = "rgba(54, 74, 49, .16)";
+    ctx.beginPath(); ctx.ellipse(0, 10, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fffdf2";
+    ctx.strokeStyle = "#77936b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-12, -8, 24, 17, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e97f6a";
+    ctx.beginPath(); ctx.roundRect(-12, -8, 24, 5, 3); ctx.fill();
+    ctx.fillStyle = "#f4d0a2";
+    ctx.beginPath(); ctx.roundRect(-4, -12, 8, 5, 2); ctx.fill();
+    ctx.fillStyle = "#e76f61";
+    ctx.fillRect(-2, -2, 4, 9);
+    ctx.fillRect(-5, 1, 10, 3);
+    ctx.restore();
   }
 
   function drawTree(x, y, scale) {
@@ -317,6 +337,7 @@
     ctx.restore();
 
     drawVan();
+    animalDetails.forEach(drawFirstAidKit);
     animalDetails.forEach(drawAnimal);
     drawRanger();
   }
@@ -554,7 +575,7 @@
       complete = true;
       started = false;
       keys.clear();
-      rescueButton.disabled = true;
+      firstAidButton.disabled = true;
       announce("Hooray! Everyone is safe. You’re a wildlife hero!");
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
       startScreen.hidden = false;
@@ -563,7 +584,7 @@
       startCopy.textContent = "All 3 forest friends are safe and sound. Ready for another adventure?";
       startButton.textContent = "Play Again";
     } else if (rescued === animalDetails.length && !complete) {
-      message.textContent = "All friends found! Take them to the rescue van →";
+      message.textContent = "First aid done! Take everyone to the rescue van!";
     }
   }
 
@@ -583,7 +604,7 @@
 
   function updateNearbyPrompt() {
     const animal = getNearbyAnimal();
-    rescueButton.disabled = !started || !animal;
+    firstAidButton.disabled = !started || !animal;
     if (animal === nearbyAnimal) {
       if (!animal) tip.classList.add("is-hidden");
       return;
@@ -591,23 +612,23 @@
 
     nearbyAnimal = animal;
     if (animal) {
-      const prompt = `Press E to rescue the ${animal.name}!`;
+      const prompt = `Press E to give the ${animal.name} first aid!`;
       message.textContent = prompt;
       tip.textContent = prompt;
       tip.classList.remove("is-hidden");
     } else {
       message.textContent = rescued === animalDetails.length
-        ? "All friends rescued! Take them to the rescue van!"
-        : "Find all 3 animals and bring them to the rescue van!";
+        ? "First aid done! Take everyone to the rescue van!"
+        : "Find all 3 animals and give them first aid!";
       tip.classList.add("is-hidden");
     }
   }
 
-  function rescueNearbyAnimal() {
+  function giveFirstAidToNearbyAnimal() {
     if (!started) return;
     const animal = getNearbyAnimal();
     if (!animal) {
-      announce("Move close to an animal, then press E to help!");
+      announce("Move close to an animal to give first aid!");
       return;
     }
 
@@ -615,10 +636,10 @@
     rescued += 1;
     nearbyAnimal = null;
     counter.textContent = String(rescued);
-    rescueButton.disabled = true;
-    announce(`${animal.name} is safe! Great helping!`);
+    firstAidButton.disabled = true;
+    announce(`First aid complete! ${animal.name} is feeling better!`);
     if (rescued === animalDetails.length) {
-      message.textContent = "All friends rescued! Take them to the rescue van!";
+      message.textContent = "First aid done! Take everyone to the rescue van!";
     }
     checkRescues();
   }
@@ -682,14 +703,14 @@
     started = true;
     animalDetails.forEach(animal => { animal.found = false; });
     counter.textContent = "0";
-    rescueButton.disabled = true;
-    message.textContent = "Find all 3 animals and bring them to the rescue van!";
+    firstAidButton.disabled = true;
+    message.textContent = "Give all 3 animals first aid and take them to the rescue van!";
     tip.textContent = "Find each animal and bring them to the van!";
     tip.classList.remove("is-hidden");
     startScreen.hidden = true;
     startScreen.classList.remove("is-complete");
     startTitle.textContent = "Ready, Ranger?";
-    startCopy.textContent = "Rescue all 3 animal friends and guide them to the safe van.";
+    startCopy.textContent = "Give all 3 animal friends first aid, then guide them to the safe van.";
     startButton.innerHTML = "<span aria-hidden=\"true\">🌿</span> Start Rescue";
     restartButton.hidden = false;
     gameCard.classList.add("is-playing");
@@ -703,7 +724,7 @@
       if (started) keys.add(key);
     } else if (key === "e" && started && !event.repeat) {
       event.preventDefault();
-      rescueNearbyAnimal();
+      giveFirstAidToNearbyAnimal();
     }
   });
   document.addEventListener("keyup", event => {
@@ -713,7 +734,7 @@
   window.addEventListener("blur", () => keys.clear());
   restartButton.addEventListener("click", restart);
   startButton.addEventListener("click", restart);
-  rescueButton.addEventListener("click", rescueNearbyAnimal);
+  firstAidButton.addEventListener("click", giveFirstAidToNearbyAnimal);
 
   touchButtons.forEach(button => {
     const keyByDirection = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
