@@ -22,9 +22,9 @@
     ArrowRight: [1, 0]
   };
   const animalDetails = [
-    { name: "Bunny", emoji: "🐰", x: 254, y: 174, color: "#fff2ce", found: false },
-    { name: "Fox", emoji: "🦊", x: 512, y: 374, color: "#ffe2c9", found: false },
-    { name: "Bear cub", emoji: "🐻", x: 744, y: 168, color: "#f4e4cc", found: false }
+    { name: "Bunny", type: "rabbit", x: 254, y: 174, color: "#fff2ce", found: false },
+    { name: "Deer fawn", type: "deer", x: 512, y: 374, color: "#ffe2c9", found: false },
+    { name: "Little bird", type: "bird", x: 744, y: 168, color: "#f4e4cc", found: false }
   ];
   const trees = [
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
@@ -337,32 +337,130 @@
   function drawAnimal(animal) {
     ctx.save();
     ctx.translate(animal.x, animal.y);
-    ctx.globalAlpha = animal.found ? .38 : 1;
+    ctx.globalAlpha = animal.found ? .48 : 1;
     ctx.fillStyle = "rgba(51, 79, 53, .10)";
-    ctx.beginPath(); ctx.ellipse(0, 22, 24, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 27, 24, 8, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = animal.color;
-    ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.fill();
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "30px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
-    ctx.fillText(animal.found ? "💚" : animal.emoji, 0, 1);
+    ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+    if (animal.found) {
+      ctx.font = "28px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("💚", 0, 1);
+    } else if (animal.type === "rabbit") {
+      drawRabbit();
+    } else if (animal.type === "deer") {
+      drawDeer();
+    } else {
+      drawBird();
+    }
     ctx.restore();
     if (!animal.found) {
       ctx.fillStyle = "#597353";
       ctx.font = "700 10px 'DM Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(animal.name, animal.x, animal.y + 43);
+      ctx.fillText(animal.name, animal.x, animal.y + 50);
       ctx.fillStyle = "#fffdf6";
-      ctx.beginPath(); ctx.arc(animal.x + 19, animal.y - 20, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(animal.x + 24, animal.y - 24, 9, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#e39c4c";
       ctx.font = "700 13px 'DM Sans', sans-serif";
-      ctx.fillText("!", animal.x + 19, animal.y - 15);
+      ctx.fillText("!", animal.x + 24, animal.y - 19);
     } else {
       ctx.fillStyle = "#597353";
       ctx.font = "700 10px 'DM Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("Rescued!", animal.x, animal.y + 43);
+      ctx.fillText("Rescued!", animal.x, animal.y + 50);
     }
+  }
+
+  function drawBandage(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = "#fff4d9";
+    ctx.strokeStyle = "#d2b88a";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(-7, -3.5, 14, 7, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e9a78f";
+    ctx.beginPath(); ctx.arc(-3.5, 0, 1, 0, Math.PI * 2); ctx.arc(3.5, 0, 1, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRabbit() {
+    ctx.fillStyle = "#fffaf2";
+    ctx.strokeStyle = "#cbbba8";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(-8, -21, 5, 13, -.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(7, -21, 5, 13, .15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#efb0b3";
+    ctx.beginPath(); ctx.ellipse(-8, -21, 2, 8, -.15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(7, -21, 2, 8, .15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fffaf2";
+    ctx.beginPath(); ctx.ellipse(0, 10, 14, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -7, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f4c3b9";
+    ctx.beginPath(); ctx.arc(-8, -4, 3, 0, Math.PI * 2); ctx.arc(8, -4, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#445044";
+    ctx.beginPath(); ctx.arc(-4, -9, 1.4, 0, Math.PI * 2); ctx.arc(4, -9, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e58e91";
+    ctx.beginPath(); ctx.arc(0, -5, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#9c7567";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, -3); ctx.quadraticCurveTo(-3, 0, -5, -2); ctx.moveTo(0, -3); ctx.quadraticCurveTo(3, 0, 5, -2); ctx.stroke();
+    drawBandage(10, 12, -.35);
+  }
+
+  function drawDeer() {
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#80563e";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-5, -17); ctx.lineTo(-8, -27); ctx.lineTo(-14, -30); ctx.moveTo(-8, -27); ctx.lineTo(-5, -32);
+    ctx.moveTo(5, -17); ctx.lineTo(8, -27); ctx.lineTo(14, -30); ctx.moveTo(8, -27); ctx.lineTo(5, -32);
+    ctx.stroke();
+    ctx.fillStyle = "#c9784e";
+    ctx.beginPath(); ctx.ellipse(-13, -14, 7, 4, -.5, 0, Math.PI * 2); ctx.ellipse(13, -14, 7, 4, .5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f1c493";
+    ctx.beginPath(); ctx.ellipse(-13, -14, 3, 2, -.5, 0, Math.PI * 2); ctx.ellipse(13, -14, 3, 2, .5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#c9784e";
+    ctx.beginPath(); ctx.ellipse(0, 10, 15, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff0d9";
+    [[-8, 6], [-2, 2], [5, 5]].forEach(([x, y]) => {
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.strokeStyle = "#9b5b40";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-8, 16); ctx.lineTo(-8, 22); ctx.moveTo(8, 16); ctx.lineTo(8, 22); ctx.stroke();
+    ctx.fillStyle = "#c9784e";
+    ctx.beginPath(); ctx.ellipse(0, -8, 12, 13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f1c493";
+    ctx.beginPath(); ctx.ellipse(0, -3, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#445044";
+    ctx.beginPath(); ctx.arc(-4, -10, 1.4, 0, Math.PI * 2); ctx.arc(4, -10, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#85543f";
+    ctx.beginPath(); ctx.arc(0, -5, 1.8, 0, Math.PI * 2); ctx.fill();
+    drawBandage(12, 11, .35);
+  }
+
+  function drawBird() {
+    ctx.fillStyle = "#6b9db0";
+    ctx.beginPath(); ctx.moveTo(-11, 5); ctx.lineTo(-22, 0); ctx.lineTo(-17, 12); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#f2c65f";
+    ctx.beginPath(); ctx.ellipse(0, 7, 16, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#6eafad";
+    ctx.beginPath(); ctx.ellipse(-7, 8, 8, 10, -.45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f2c65f";
+    ctx.beginPath(); ctx.arc(0, -9, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e89155";
+    ctx.beginPath(); ctx.moveTo(10, -10); ctx.lineTo(19, -7); ctx.lineTo(10, -4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#445044";
+    ctx.beginPath(); ctx.arc(3, -11, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#efa0a0";
+    ctx.beginPath(); ctx.arc(7, -5, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#dc8b4b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-5, 20); ctx.lineTo(-5, 23); ctx.moveTo(4, 20); ctx.lineTo(4, 23); ctx.stroke();
+    drawBandage(-8, 8, -.45);
   }
 
   function drawRanger() {
