@@ -296,18 +296,63 @@
   function drawRanger() {
     ctx.save();
     ctx.translate(ranger.x, ranger.y);
-    ctx.fillStyle = "rgba(51, 79, 53, .13)";
-    ctx.beginPath(); ctx.ellipse(0, 22, 19, 7, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#467f56";
-    ctx.beginPath(); ctx.roundRect(-12, -1, 24, 24, 9); ctx.fill();
-    ctx.fillStyle = "#f3c37b";
-    ctx.beginPath(); ctx.arc(0, -8, 10, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#63894c";
-    ctx.beginPath(); ctx.roundRect(-13, -16, 26, 7, 4); ctx.fill();
-    ctx.fillStyle = "#fff3cf";
-    ctx.fillRect(-9, -18, 18, 3);
-    ctx.fillStyle = "#394a3b";
-    ctx.beginPath(); ctx.arc(-3, -8, 1, 0, Math.PI * 2); ctx.arc(3, -8, 1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(43, 74, 43, .2)";
+    ctx.beginPath(); ctx.ellipse(0, 26, 19, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#79533b";
+    ctx.beginPath(); ctx.roundRect(-11, 16, 9, 10, 3); ctx.roundRect(2, 16, 9, 10, 3); ctx.fill();
+    ctx.fillStyle = "#efbd64";
+    ctx.beginPath(); ctx.roundRect(-12, 22, 11, 5, 2); ctx.roundRect(1, 22, 11, 5, 2); ctx.fill();
+    ctx.fillStyle = "#516e43";
+    ctx.beginPath(); ctx.roundRect(-10, 8, 9, 12, 3); ctx.roundRect(1, 8, 9, 12, 3); ctx.fill();
+
+    ctx.fillStyle = "#a85f3e";
+    ctx.beginPath(); ctx.roundRect(9, -6, 10, 22, 4); ctx.fill();
+    ctx.fillStyle = "#d78955";
+    ctx.beginPath(); ctx.roundRect(11, -9, 8, 15, 3); ctx.fill();
+    ctx.fillStyle = "#e7b666";
+    ctx.beginPath(); ctx.roundRect(-16, -1, 7, 18, 4); ctx.roundRect(9, -1, 7, 18, 4); ctx.fill();
+    ctx.fillStyle = "#436f48";
+    ctx.beginPath(); ctx.roundRect(-17, -3, 9, 12, 4); ctx.roundRect(8, -3, 9, 12, 4); ctx.fill();
+    ctx.fillStyle = "#f2c88f";
+    ctx.beginPath(); ctx.arc(-12.5, 16, 4, 0, Math.PI * 2); ctx.arc(12.5, 16, 4, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#286342";
+    ctx.beginPath(); ctx.roundRect(-12, -5, 24, 19, 7); ctx.fill();
+    ctx.fillStyle = "#478b55";
+    ctx.beginPath(); ctx.roundRect(-9, -4, 18, 16, 5); ctx.fill();
+    ctx.fillStyle = "#eed181";
+    ctx.fillRect(-7, 1, 14, 2);
+    ctx.fillStyle = "#f5f0d7";
+    ctx.beginPath(); ctx.arc(0, -1, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#dfaa48";
+    ctx.beginPath(); ctx.arc(0, -1, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#316a43";
+    ctx.beginPath(); ctx.arc(0, 8, 1.2, 0, Math.PI * 2); ctx.arc(0, 12, 1.2, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#f3c78f";
+    ctx.fillRect(-3, -11, 6, 7);
+    ctx.fillStyle = "#e8b37c";
+    ctx.beginPath(); ctx.arc(-10, -19, 3, 0, Math.PI * 2); ctx.arc(10, -19, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f5ce99";
+    ctx.beginPath(); ctx.ellipse(0, -19, 10, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#79513b";
+    ctx.beginPath(); ctx.arc(-7, -25, 4, Math.PI, Math.PI * 1.5); ctx.arc(7, -25, 4, Math.PI * 1.5, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#36483d";
+    ctx.beginPath(); ctx.arc(-3.5, -20, 1.25, 0, Math.PI * 2); ctx.arc(3.5, -20, 1.25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#a95f4c";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(0, -17.5, 3, .2, Math.PI - .2); ctx.stroke();
+
+    ctx.fillStyle = "#426f42";
+    ctx.beginPath(); ctx.roundRect(-14, -33, 28, 10, 5); ctx.fill();
+    ctx.fillStyle = "#63934d";
+    ctx.beginPath(); ctx.ellipse(0, -34, 12, 6, 0, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-16, -25, 32, 4, 2); ctx.fill();
+    ctx.fillStyle = "#f2d074";
+    ctx.fillRect(-8, -25, 16, 2);
+    ctx.fillStyle = "#fff2cc";
+    ctx.beginPath(); ctx.arc(0, -30, 2, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
