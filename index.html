@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4e9">
+  <title>Wildlife Rescue Rangers</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildlife Rescue Rangers home">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span>Little Wildlife<br>Rescue Rangers</span>
+      </a>
+      <div class="top-note"><span aria-hidden="true">☀️</span> Every little helper makes a big difference!</div>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">YOUR FOREST FRIENDS NEED YOU</p>
+          <h1 id="game-title">A rescue mission!</h1>
+          <p class="subtitle">Find the animals, then bring everyone to the rescue van.</p>
+        </div>
+        <div class="rescue-counter" aria-live="polite">
+          <span class="counter-icon" aria-hidden="true">💚</span>
+          <span><strong id="rescued-count">0</strong><small> of 3 rescued</small></span>
+        </div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Forest game. Use arrow keys or WASD to guide the ranger to each animal, then go to the rescue van.">
+          Your browser does not support the game canvas.
+        </canvas>
+        <div class="scene-tip" id="scene-tip" role="status">Use the arrow keys or WASD to move!</div>
+      </div>
+
+      <div class="game-footer">
+        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Let’s find our forest friends!</span></div>
+        <div class="footer-controls">
+          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>or WASD</span></div>
+          <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission">↻ <span>Start over</span></button>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Touch movement controls">
+        <button type="button" data-move="up" aria-label="Move up">↑</button>
+        <div>
+          <button type="button" data-move="left" aria-label="Move left">←</button>
+          <button type="button" data-move="down" aria-label="Move down">↓</button>
+          <button type="button" data-move="right" aria-label="Move right">→</button>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer">Be kind. Be curious. Help wildlife thrive. <span aria-hidden="true">🐾</span></footer>
+  </main>
+</body>
+</html>

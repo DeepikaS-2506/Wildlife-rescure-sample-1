@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #263d31;
+  background: #f5f4e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --forest: #276844;
+  --forest-dark: #194d36;
+  --leaf: #dcedc5;
+  --cream: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 9% 31%, rgba(216, 231, 195, .34) 0 7%, transparent 7.3%),
+    radial-gradient(ellipse at 92% 70%, rgba(216, 231, 195, .32) 0 8%, transparent 8.3%),
+    #f5f4e9;
+}
+
+.game-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 23px 0 18px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.brand { display: flex; gap: 11px; align-items: center; color: var(--forest-dark); text-decoration: none; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 900; line-height: 1.12; }
+.brand-mark { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid #d5e4c9; border-radius: 14px; background: #e8f1dc; font-size: 24px; }
+.top-note { display: flex; align-items: center; gap: 9px; color: #65796a; font-size: 13px; font-weight: 600; }
+
+.game-card { overflow: hidden; padding: 25px 27px 19px; border: 1px solid #e8e7d8; border-radius: 24px; background: var(--cream); box-shadow: 0 14px 40px rgba(58, 76, 52, .09); }
+.game-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.eyebrow { margin: 0 0 5px; color: #8d9d75; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+h1 { margin: 0; color: #234f36; font-family: Nunito, sans-serif; font-size: clamp(24px, 3vw, 33px); font-weight: 900; letter-spacing: -.7px; line-height: 1.15; }
+.subtitle { margin: 6px 0 0; color: #778477; font-size: 13px; }
+.rescue-counter { display: flex; align-items: center; gap: 10px; min-width: 142px; padding: 10px 14px; border: 1px solid #e2edda; border-radius: 14px; background: #f3f8ed; color: #396448; }
+.counter-icon { font-size: 22px; }
+.rescue-counter strong { display: block; font-family: Nunito, sans-serif; font-size: 20px; line-height: 1; }
+.rescue-counter small { color: #7a8a78; font-size: 10px; font-weight: 600; }
+
+.scene-wrap { position: relative; overflow: hidden; border: 5px solid #e9eddb; border-radius: 16px; background: #dcecc7; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.scene-tip { position: absolute; top: 13px; left: 50%; padding: 7px 12px; transform: translateX(-50%); border: 1px solid rgba(255,255,255,.62); border-radius: 999px; background: rgba(255,253,246,.9); color: #587050; font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+.scene-tip.is-hidden { opacity: 0; }
+.game-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 2px 0; }
+.mission-hint { display: flex; align-items: center; gap: 9px; color: #526a54; font-size: 12px; font-weight: 700; }
+.mission-hint > span:first-child { font-size: 18px; }
+.footer-controls { display: flex; align-items: center; gap: 21px; }
+.key-hint { display: flex; align-items: center; gap: 4px; color: #899184; font-size: 10px; }
+kbd { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #e3e5dc; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #dce0d5; color: #6a7968; font: 700 11px "DM Sans", sans-serif; }
+.key-hint span { margin-left: 5px; }
+.restart-button { padding: 8px 11px; border: 1px solid #e3e7db; border-radius: 9px; background: #fff; color: #557052; font: 700 11px "DM Sans", sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+.restart-button:hover { transform: translateY(-1px); background: #f4f8ef; }
+.restart-button:focus-visible, .touch-controls button:focus-visible { outline: 3px solid #e7ae54; outline-offset: 3px; }
+.page-footer { padding-top: 15px; color: #87917e; font-size: 11px; text-align: center; }
+.page-footer span { margin-left: 4px; }
+.touch-controls { display: none; }
+
+@media (max-width: 650px) {
+  .game-shell { width: min(100% - 20px, 560px); padding-top: 13px; }
+  .topbar { margin: 0 3px 12px; }
+  .brand { font-size: 13px; }
+  .brand-mark { width: 37px; height: 37px; border-radius: 12px; font-size: 20px; }
+  .top-note { max-width: 150px; font-size: 10px; line-height: 1.35; }
+  .game-card { padding: 17px 12px 13px; border-radius: 18px; }
+  .game-heading { margin: 0 2px 13px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1.1px; }
+  .subtitle { max-width: 230px; font-size: 11px; line-height: 1.4; }
+  .rescue-counter { min-width: unset; gap: 6px; padding: 8px; }
+  .counter-icon { font-size: 17px; }
+  .rescue-counter strong { font-size: 17px; }
+  .rescue-counter small { font-size: 8px; }
+  .scene-wrap { border-width: 3px; border-radius: 11px; }
+  .scene-tip { top: 7px; padding: 5px 8px; font-size: 9px; }
+  .game-footer { align-items: flex-start; padding-top: 11px; }
+  .mission-hint { max-width: 52%; align-items: flex-start; font-size: 10px; line-height: 1.35; }
+  .mission-hint > span:first-child { font-size: 15px; }
+  .footer-controls { gap: 0; }
+  .key-hint { display: none; }
+  .restart-button { padding: 7px 8px; font-size: 10px; }
+  .touch-controls { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 12px; }
+  .touch-controls > div { display: flex; gap: 5px; }
+  .touch-controls button { width: 39px; height: 35px; border: 1px solid #dfe7d7; border-radius: 10px; background: #f7f9f1; color: #3d6748; font: 800 17px "DM Sans", sans-serif; touch-action: none; }
+  .touch-controls button:active { background: #e4efd9; }
+  .page-footer { padding-top: 10px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
