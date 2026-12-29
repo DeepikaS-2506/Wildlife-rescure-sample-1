@@ -22,9 +22,9 @@
     ArrowRight: [1, 0]
   };
   const animalDetails = [
-    { name: "Bunny", type: "rabbit", x: 254, y: 174, color: "#fff2ce", found: false },
-    { name: "Deer fawn", type: "deer", x: 512, y: 374, color: "#ffe2c9", found: false },
-    { name: "Little bird", type: "bird", x: 744, y: 168, color: "#f4e4cc", found: false }
+    { name: "Bunny", type: "rabbit", x: 274, y: 154, color: "#fff2ce", found: false },
+    { name: "Deer fawn", type: "deer", x: 490, y: 396, color: "#ffe2c9", found: false },
+    { name: "Little bird", type: "bird", x: 769, y: 145, color: "#f4e4cc", found: false }
   ];
   const trees = [
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
@@ -296,9 +296,9 @@
     ctx.strokeStyle = "rgba(255, 247, 201, .86)";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(100, 270); ctx.bezierCurveTo(170, 270, 180, 174, 254, 174);
-    ctx.moveTo(254, 174); ctx.bezierCurveTo(375, 174, 408, 374, 512, 374);
-    ctx.moveTo(512, 374); ctx.bezierCurveTo(625, 374, 632, 168, 744, 168);
+    ctx.moveTo(100, 270); ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
+    ctx.moveTo(274, 154); ctx.bezierCurveTo(375, 174, 408, 374, 490, 396);
+    ctx.moveTo(490, 396); ctx.bezierCurveTo(625, 374, 632, 168, 769, 145);
     ctx.stroke();
     ctx.restore();
 
