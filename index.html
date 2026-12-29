@@ -41,7 +41,7 @@
             <span class="start-badge" aria-hidden="true">🌼 &nbsp; FOREST RESCUE MISSION</span>
             <h2 id="start-title">Ready, Ranger?</h2>
             <p class="start-copy" id="start-copy">Rescue all 3 animal friends and guide them to the safe van.</p>
-            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>. On a phone, use the arrows below.</span><span class="mobile-instructions">On phones, tap the arrow pad below to move.</span></p>
+            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to rescue an animal.</span><span class="mobile-instructions">Move with arrows. Tap Rescue when close to an animal.</span></p>
             <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
           </div>
         </section>
@@ -50,7 +50,7 @@
       <div class="game-footer">
         <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Your mission: rescue 3 forest friends!</span></div>
         <div class="footer-controls">
-          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>Arrow keys</span></div>
+          <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / rescue</span></div>
           <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission" hidden>↻ <span>Start over</span></button>
         </div>
       </div>
@@ -61,6 +61,7 @@
           <button type="button" data-move="down" aria-label="Move down">↓</button>
           <button type="button" data-move="right" aria-label="Move right">→</button>
         </div>
+        <button class="rescue-touch-button" id="rescue-touch-button" type="button" aria-label="Rescue nearby animal" disabled>💚 Rescue!</button>
       </div>
     </section>
     <footer class="page-footer">Be kind. Be curious. Help wildlife thrive. <span aria-hidden="true">🐾</span></footer>

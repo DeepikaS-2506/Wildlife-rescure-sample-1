@@ -114,6 +114,8 @@ kbd { display: grid; width: 20px; height: 20px; place-items: center; border: 1px
   .touch-controls > div { display: flex; gap: 5px; }
   .touch-controls button { width: 39px; height: 35px; border: 1px solid #dfe7d7; border-radius: 10px; background: #f7f9f1; color: #3d6748; font: 800 17px "DM Sans", sans-serif; touch-action: none; }
   .touch-controls button:active { background: #e4efd9; }
+  .touch-controls .rescue-touch-button { width: auto; min-width: 116px; padding: 0 12px; font-size: 11px; }
+  .touch-controls .rescue-touch-button:disabled { opacity: .58; cursor: not-allowed; }
   .page-footer { padding-top: 10px; font-size: 10px; }
 }
 

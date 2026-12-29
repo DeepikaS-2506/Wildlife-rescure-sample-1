@@ -10,6 +10,7 @@
   const startTitle = document.querySelector("#start-title");
   const startCopy = document.querySelector("#start-copy");
   const startButton = document.querySelector("#start-button");
+  const rescueButton = document.querySelector("#rescue-touch-button");
   const touchButtons = document.querySelectorAll("[data-move]");
 
   const width = canvas.width;
@@ -48,6 +49,7 @@
   ];
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
+  let nearbyAnimal = null;
   let complete = false;
   let started = false;
   let lastTime = 0;
@@ -547,20 +549,12 @@
   }
 
   function checkRescues() {
-    for (const animal of animalDetails) {
-      if (!animal.found && Math.hypot(ranger.x - animal.x, ranger.y - animal.y) < 39) {
-        animal.found = true;
-        rescued += 1;
-        counter.textContent = String(rescued);
-        announce(`${animal.name} is safe! Great helping!`);
-      }
-    }
-
     if (!complete && rescued === animalDetails.length &&
         Math.hypot(ranger.x - 898, ranger.y - 275) < 60) {
       complete = true;
       started = false;
       keys.clear();
+      rescueButton.disabled = true;
       announce("Hooray! Everyone is safe. You’re a wildlife hero!");
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
       startScreen.hidden = false;
@@ -571,6 +565,62 @@
     } else if (rescued === animalDetails.length && !complete) {
       message.textContent = "All friends found! Take them to the rescue van →";
     }
+  }
+
+  function getNearbyAnimal() {
+    let nearest = null;
+    let nearestDistance = 50;
+    for (const animal of animalDetails) {
+      if (animal.found) continue;
+      const distance = Math.hypot(ranger.x - animal.x, ranger.y - animal.y);
+      if (distance < nearestDistance) {
+        nearest = animal;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
+  }
+
+  function updateNearbyPrompt() {
+    const animal = getNearbyAnimal();
+    rescueButton.disabled = !started || !animal;
+    if (animal === nearbyAnimal) {
+      if (!animal) tip.classList.add("is-hidden");
+      return;
+    }
+
+    nearbyAnimal = animal;
+    if (animal) {
+      const prompt = `Press E to rescue the ${animal.name}!`;
+      message.textContent = prompt;
+      tip.textContent = prompt;
+      tip.classList.remove("is-hidden");
+    } else {
+      message.textContent = rescued === animalDetails.length
+        ? "All friends rescued! Take them to the rescue van!"
+        : "Find all 3 animals and bring them to the rescue van!";
+      tip.classList.add("is-hidden");
+    }
+  }
+
+  function rescueNearbyAnimal() {
+    if (!started) return;
+    const animal = getNearbyAnimal();
+    if (!animal) {
+      announce("Move close to an animal, then press E to help!");
+      return;
+    }
+
+    animal.found = true;
+    rescued += 1;
+    nearbyAnimal = null;
+    counter.textContent = String(rescued);
+    rescueButton.disabled = true;
+    announce(`${animal.name} is safe! Great helping!`);
+    if (rescued === animalDetails.length) {
+      message.textContent = "All friends rescued! Take them to the rescue van!";
+    }
+    checkRescues();
   }
 
   function blocksPlayer(x, y) {
@@ -611,8 +661,8 @@
       const nextY = Math.max(45, Math.min(height - 35, ranger.y + dy / length * speed));
       if (!blocksPlayer(nextX, ranger.y)) ranger.x = nextX;
       if (!blocksPlayer(ranger.x, nextY)) ranger.y = nextY;
+      updateNearbyPrompt();
       checkRescues();
-      tip.classList.add("is-hidden");
     }
   }
 
@@ -627,10 +677,12 @@
   function restart() {
     ranger = { x: 95, y: 270 };
     rescued = 0;
+    nearbyAnimal = null;
     complete = false;
     started = true;
     animalDetails.forEach(animal => { animal.found = false; });
     counter.textContent = "0";
+    rescueButton.disabled = true;
     message.textContent = "Find all 3 animals and bring them to the rescue van!";
     tip.textContent = "Find each animal and bring them to the van!";
     tip.classList.remove("is-hidden");
@@ -649,6 +701,9 @@
     if (directions[key]) {
       event.preventDefault();
       if (started) keys.add(key);
+    } else if (key === "e" && started && !event.repeat) {
+      event.preventDefault();
+      rescueNearbyAnimal();
     }
   });
   document.addEventListener("keyup", event => {
@@ -658,6 +713,7 @@
   window.addEventListener("blur", () => keys.clear());
   restartButton.addEventListener("click", restart);
   startButton.addEventListener("click", restart);
+  rescueButton.addEventListener("click", rescueNearbyAnimal);
 
   touchButtons.forEach(button => {
     const keyByDirection = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
