@@ -573,6 +573,27 @@
     }
   }
 
+  function blocksPlayer(x, y) {
+    const playerRadius = 11;
+    const hitsTree = trees.some(([treeX, treeY, scale]) => {
+      if (Math.hypot(x - treeX, y - (treeY - 3)) < 25 * scale + playerRadius) {
+        return true;
+      }
+
+      const left = treeX - 7 * scale;
+      const right = treeX + 7 * scale;
+      const top = treeY + 7 * scale;
+      const bottom = treeY + 34 * scale;
+      const nearestX = Math.max(left, Math.min(right, x));
+      const nearestY = Math.max(top, Math.min(bottom, y));
+      return Math.hypot(x - nearestX, y - nearestY) < playerRadius;
+    });
+    const hitsRock = rocks.some(([rockX, rockY, scale]) =>
+      Math.hypot(x - rockX, y - rockY) < 18 * scale + playerRadius
+    );
+    return hitsTree || hitsRock;
+  }
+
   function update(delta) {
     if (!started) return;
     let dx = 0, dy = 0;
@@ -586,8 +607,10 @@
     if (dx || dy) {
       const length = Math.hypot(dx, dy);
       const speed = 190 * Math.min(delta, 32) / 1000;
-      ranger.x = Math.max(24, Math.min(width - 24, ranger.x + dx / length * speed));
-      ranger.y = Math.max(45, Math.min(height - 35, ranger.y + dy / length * speed));
+      const nextX = Math.max(24, Math.min(width - 24, ranger.x + dx / length * speed));
+      const nextY = Math.max(45, Math.min(height - 35, ranger.y + dy / length * speed));
+      if (!blocksPlayer(nextX, ranger.y)) ranger.x = nextX;
+      if (!blocksPlayer(ranger.x, nextY)) ranger.y = nextY;
       checkRescues();
       tip.classList.add("is-hidden");
     }
