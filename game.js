@@ -5,6 +5,11 @@
   const message = document.querySelector("#mission-message");
   const tip = document.querySelector("#scene-tip");
   const restartButton = document.querySelector("#restart-button");
+  const gameCard = document.querySelector(".game-card");
+  const startScreen = document.querySelector("#start-screen");
+  const startTitle = document.querySelector("#start-title");
+  const startCopy = document.querySelector("#start-copy");
+  const startButton = document.querySelector("#start-button");
   const touchButtons = document.querySelectorAll("[data-move]");
 
   const width = canvas.width;
@@ -36,6 +41,7 @@
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
   let complete = false;
+  let started = false;
   let lastTime = 0;
   let animationId;
   let tipTimer;
@@ -326,14 +332,22 @@
     if (!complete && rescued === animalDetails.length &&
         Math.hypot(ranger.x - 898, ranger.y - 275) < 60) {
       complete = true;
+      started = false;
+      keys.clear();
       announce("Hooray! Everyone is safe. You’re a wildlife hero!");
       message.textContent = "Hooray! Everyone is safe. You’re a wildlife hero!";
+      startScreen.hidden = false;
+      startScreen.classList.add("is-complete");
+      startTitle.textContent = "You’re a wildlife hero!";
+      startCopy.textContent = "All 3 forest friends are safe and sound. Ready for another adventure?";
+      startButton.textContent = "Play Again";
     } else if (rescued === animalDetails.length && !complete) {
       message.textContent = "All friends found! Take them to the rescue van →";
     }
   }
 
   function update(delta) {
+    if (!started) return;
     let dx = 0, dy = 0;
     for (const key of keys) {
       const direction = directions[key];
@@ -364,11 +378,19 @@
     ranger = { x: 95, y: 270 };
     rescued = 0;
     complete = false;
+    started = true;
     animalDetails.forEach(animal => { animal.found = false; });
     counter.textContent = "0";
-    message.textContent = "Let’s find our forest friends!";
-    tip.textContent = "Use the arrow keys or WASD to move!";
+    message.textContent = "Find all 3 animals and bring them to the rescue van!";
+    tip.textContent = "Find each animal and bring them to the van!";
     tip.classList.remove("is-hidden");
+    startScreen.hidden = true;
+    startScreen.classList.remove("is-complete");
+    startTitle.textContent = "Ready, Ranger?";
+    startCopy.textContent = "Rescue all 3 animal friends and guide them to the safe van.";
+    startButton.innerHTML = "<span aria-hidden=\"true\">🌿</span> Start Rescue";
+    restartButton.hidden = false;
+    gameCard.classList.add("is-playing");
     keys.clear();
   }
 
@@ -376,7 +398,7 @@
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (directions[key]) {
       event.preventDefault();
-      keys.add(key);
+      if (started) keys.add(key);
     }
   });
   document.addEventListener("keyup", event => {
@@ -385,11 +407,13 @@
   });
   window.addEventListener("blur", () => keys.clear());
   restartButton.addEventListener("click", restart);
+  startButton.addEventListener("click", restart);
 
   touchButtons.forEach(button => {
     const keyByDirection = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
     const press = event => {
       event.preventDefault();
+      if (!started) return;
       keys.add(keyByDirection[button.dataset.move]);
       button.setPointerCapture(event.pointerId);
     };

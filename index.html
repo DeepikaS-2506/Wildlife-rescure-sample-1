@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4e9">
-  <title>Wildlife Rescue Rangers</title>
+  <title>Wildlife Rescue</title>
   <link rel="stylesheet" href="styles.css">
   <script src="game.js" defer></script>
 </head>
@@ -22,8 +22,8 @@
       <div class="game-heading">
         <div>
           <p class="eyebrow">YOUR FOREST FRIENDS NEED YOU</p>
-          <h1 id="game-title">A rescue mission!</h1>
-          <p class="subtitle">Find the animals, then bring everyone to the rescue van.</p>
+          <h1 id="game-title">Wildlife Rescue</h1>
+          <p class="subtitle">Help our forest friends find a safe place.</p>
         </div>
         <div class="rescue-counter" aria-live="polite">
           <span class="counter-icon" aria-hidden="true">💚</span>
@@ -35,14 +35,23 @@
         <canvas id="game-canvas" width="960" height="540" aria-label="Forest game. Use arrow keys or WASD to guide the ranger to each animal, then go to the rescue van.">
           Your browser does not support the game canvas.
         </canvas>
-        <div class="scene-tip" id="scene-tip" role="status">Use the arrow keys or WASD to move!</div>
+        <div class="scene-tip is-hidden" id="scene-tip" role="status">Find each animal and bring them to the van!</div>
+        <section class="start-screen" id="start-screen" aria-labelledby="start-title">
+          <div class="start-panel">
+            <span class="start-badge" aria-hidden="true">🌼 &nbsp; FOREST RESCUE MISSION</span>
+            <h2 id="start-title">Ready, Ranger?</h2>
+            <p class="start-copy" id="start-copy">Rescue all 3 animal friends and guide them to the safe van.</p>
+            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <b>W A S D</b>. On a phone, use the arrows below.</span><span class="mobile-instructions">On phones, tap the arrow pad below to move.</span></p>
+            <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
+          </div>
+        </section>
       </div>
 
       <div class="game-footer">
-        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Let’s find our forest friends!</span></div>
+        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Your mission: rescue 3 forest friends!</span></div>
         <div class="footer-controls">
           <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>or WASD</span></div>
-          <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission">↻ <span>Start over</span></button>
+          <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission" hidden>↻ <span>Start over</span></button>
         </div>
       </div>
       <div class="touch-controls" aria-label="Touch movement controls">
