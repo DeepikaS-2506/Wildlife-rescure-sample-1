@@ -189,14 +189,14 @@
       trees: [
         [90, 95, .9], [220, 80, .8], [440, 82, .85], [675, 84, .9], [900, 180, .9],
         [910, 460, .9], [655, 485, .85], [430, 485, .9], [238, 465, .8],
-        [65, 280, .82], [355, 128, .72], [910, 300, .8]
+        [65, 280, .82], [355, 128, .72], [930, 225, .8]
       ],
       bushes: [
         [142, 83, .78], [302, 103, .76], [560, 91, .8], [770, 93, .76],
         [944, 240, .78], [944, 414, .8], [580, 478, .74], [333, 477, .78], [43, 325, .76]
       ],
       rocks: [
-        [44, 192, .75], [260, 155, .72], [385, 443, .8], [606, 108, .75], [862, 285, .75]
+        [44, 192, .75], [260, 155, .72], [385, 443, .8], [606, 108, .75], [824, 485, .75]
       ],
       flowers: [
         [98, 315, "#ff7fa4"], [260, 315, "#ffd75e"], [393, 220, "#b999ed"],
@@ -303,6 +303,12 @@
       ctx.beginPath(); ctx.arc(-3, -5, 4, Math.PI, 0); ctx.stroke();
     }
     ctx.restore();
+    ctx.fillStyle = "#fffdf6";
+    ctx.beginPath(); ctx.arc(item.x + 12, item.y - 10, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#d96f58";
+    ctx.font = "700 10px 'DM Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("!", item.x + 12, item.y - 6);
   }
 
   function drawTree(x, y, scale) {
@@ -1432,7 +1438,8 @@
     levelSubtitle.textContent = currentLevel.subtitle;
     startBadge.textContent = `🌲  ${currentLevel.eyebrow}`;
     startCopy.textContent = currentLevel.startCopy;
-    canvas.setAttribute("aria-label", `${currentLevel.eyebrow}. Help ${currentLevel.animalsLabel}, give them first aid, then reach the rescue van.`);
+    const cleanupDescription = litter.length ? ` and pick up all ${litter.length} pieces of litter` : "";
+    canvas.setAttribute("aria-label", `${currentLevel.eyebrow}. Help ${currentLevel.animalsLabel}, give them first aid${cleanupDescription}, then reach the rescue van.`);
     levelButtons.forEach(button => {
       const selected = button.dataset.level === levelId;
       button.classList.toggle("is-selected", selected);
