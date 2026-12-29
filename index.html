@@ -21,14 +21,14 @@
     <section class="game-card" aria-labelledby="game-title">
       <div class="game-heading">
         <div>
-          <p class="eyebrow">YOUR FOREST FRIENDS NEED YOU</p>
+          <p class="eyebrow">LEVEL 1 · RIVER MEADOW</p>
           <h1 id="game-title">Wildlife Rescue</h1>
-          <p class="subtitle">Help our forest friends find a safe place.</p>
+          <p class="subtitle">Help the bunny and deer, then reach the rescue van.</p>
         </div>
         <div class="game-stats">
           <div class="rescue-counter" aria-live="polite">
             <span class="counter-icon" aria-hidden="true">💚</span>
-            <span><strong id="treated-count">0</strong><small> of 3 treated</small></span>
+            <span><strong id="treated-count">0</strong><small> of 2 treated</small></span>
           </div>
           <div class="score-card" aria-label="Score">
             <span class="score-icon" aria-hidden="true">⭐</span>
@@ -42,15 +42,15 @@
       </div>
 
       <div class="scene-wrap">
-        <canvas id="game-canvas" width="960" height="540" aria-label="Forest rescue game. Guide the wildlife ranger with the arrow keys, give three animals first aid, and take them to the rescue van.">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Level 1 river meadow rescue. Guide the ranger to the bunny and deer, give them first aid, then reach the rescue van.">
           Your browser does not support the game canvas.
         </canvas>
         <div class="scene-tip is-hidden" id="scene-tip" role="status">Find each animal and bring them to the van!</div>
         <section class="start-screen" id="start-screen" aria-labelledby="start-title">
           <div class="start-panel">
-            <span class="start-badge" aria-hidden="true">🌼 &nbsp; FOREST RESCUE MISSION</span>
+            <span class="start-badge" aria-hidden="true">🌼 &nbsp; LEVEL 1 · RIVER MEADOW</span>
             <h2 id="start-title">Ready, Ranger?</h2>
-            <p class="start-copy" id="start-copy">Give all 3 animal friends first aid, then guide them to the safe van.</p>
+            <p class="start-copy" id="start-copy">Give both animal friends first aid, then guide them to the safe van.</p>
             <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.</span><span class="mobile-instructions">Move with arrows. Tap First Aid when close to an animal.</span></p>
             <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
           </div>
@@ -58,7 +58,7 @@
       </div>
 
       <div class="game-footer">
-        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Give 3 forest friends first aid, then take them to the van!</span></div>
+        <div class="mission-hint"><span aria-hidden="true">🧭</span><span id="mission-message">Give the bunny and deer first aid, then take them to the van!</span></div>
         <div class="footer-controls">
           <div class="key-hint" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>E</kbd><span>Move / first aid</span></div>
           <button class="restart-button" id="restart-button" type="button" aria-label="Start a new rescue mission" hidden>↻ <span>Start over</span></button>

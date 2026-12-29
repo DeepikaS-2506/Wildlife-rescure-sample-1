@@ -28,9 +28,8 @@
     ArrowRight: [1, 0]
   };
   const animalDetails = [
-    { name: "Bunny", type: "rabbit", x: 274, y: 154, kitX: 317, kitY: 153, color: "#fff2ce", found: false },
-    { name: "Deer fawn", type: "deer", x: 490, y: 396, kitX: 443, kitY: 421, color: "#ffe2c9", found: false },
-    { name: "Little bird", type: "bird", x: 769, y: 145, kitX: 812, kitY: 109, color: "#f4e4cc", found: false }
+    { name: "Bunny", type: "rabbit", x: 274, y: 154, kitX: 230, kitY: 121, color: "#fff2ce", found: false },
+    { name: "Deer fawn", type: "deer", x: 724, y: 230, kitX: 690, kitY: 174, color: "#ffe2c9", found: false }
   ];
   const trees = [
     [78, 118, 1.08], [172, 420, .88], [345, 114, .77], [393, 448, 1.03],
@@ -50,7 +49,7 @@
     [474, 245, "#fff5dc"], [644, 198, "#f58cac"], [682, 362, "#ffda62"],
     [796, 277, "#fff1bd"], [882, 421, "#ff95ad"], [785, 425, "#f8f2d5"],
     [131, 344, "#f28eb0"], [336, 359, "#ffe56b"], [711, 112, "#fff1bd"],
-    [769, 382, "#ff99ae"], [462, 433, "#f6f0dc"], [230, 114, "#ff9bb0"]
+    [769, 382, "#ff99ae"], [462, 433, "#f6f0dc"], [250, 82, "#ff9bb0"]
   ];
   let ranger = { x: 95, y: 270 };
   let rescued = 0;
@@ -325,9 +324,9 @@
     ctx.beginPath();
     ctx.moveTo(100, 270);
     ctx.bezierCurveTo(170, 270, 184, 176, 274, 154);
-    ctx.bezierCurveTo(375, 174, 408, 374, 490, 396);
-    ctx.bezierCurveTo(565, 374, 565, 230, 769, 145);
-    ctx.bezierCurveTo(835, 160, 858, 248, 898, 275);
+    ctx.bezierCurveTo(380, 165, 475, 294, 565, 294);
+    ctx.bezierCurveTo(625, 294, 650, 220, 724, 230);
+    ctx.bezierCurveTo(790, 236, 858, 248, 898, 275);
     ctx.strokeStyle = "#98734d";
     ctx.lineWidth = 68;
     ctx.stroke();
@@ -394,7 +393,7 @@
     } else if (animal.type === "deer") {
       drawDeer();
     } else {
-      drawBird();
+      drawDeer();
     }
     ctx.restore();
     if (!animal.found) {
@@ -482,27 +481,6 @@
     ctx.fillStyle = "#85543f";
     ctx.beginPath(); ctx.arc(0, -5, 1.8, 0, Math.PI * 2); ctx.fill();
     drawBandage(12, 11, .35);
-  }
-
-  function drawBird() {
-    ctx.fillStyle = "#6b9db0";
-    ctx.beginPath(); ctx.moveTo(-11, 5); ctx.lineTo(-22, 0); ctx.lineTo(-17, 12); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#f2c65f";
-    ctx.beginPath(); ctx.ellipse(0, 7, 16, 15, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#6eafad";
-    ctx.beginPath(); ctx.ellipse(-7, 8, 8, 10, -.45, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#f2c65f";
-    ctx.beginPath(); ctx.arc(0, -9, 11, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#e89155";
-    ctx.beginPath(); ctx.moveTo(10, -10); ctx.lineTo(19, -7); ctx.lineTo(10, -4); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#445044";
-    ctx.beginPath(); ctx.arc(3, -11, 1.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#efa0a0";
-    ctx.beginPath(); ctx.arc(7, -5, 3, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#dc8b4b";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(-5, 20); ctx.lineTo(-5, 23); ctx.moveTo(4, 20); ctx.lineTo(4, 23); ctx.stroke();
-    drawBandage(-8, 8, -.45);
   }
 
   function drawRanger() {
@@ -612,7 +590,7 @@
       startScreen.hidden = false;
       startScreen.classList.add("is-complete");
       startTitle.textContent = "You’re a wildlife hero!";
-      startCopy.textContent = "All 3 forest friends are safe and sound. Ready for another adventure?";
+      startCopy.textContent = "Both forest friends are safe and sound. Ready for another adventure?";
       startButton.textContent = "Play Again";
     } else if (rescued === animalDetails.length && !complete) {
       message.textContent = "First aid done! Take everyone to the rescue van!";
@@ -650,7 +628,7 @@
     } else {
       message.textContent = rescued === animalDetails.length
         ? "First aid done! Take everyone to the rescue van!"
-        : "Find all 3 animals and give them first aid!";
+        : "Find both animals and give them first aid!";
       tip.classList.add("is-hidden");
     }
   }
@@ -746,13 +724,13 @@
     scoreDisplay.textContent = "0";
     updateTimerDisplay();
     firstAidButton.disabled = true;
-    message.textContent = "Give all 3 animals first aid and take them to the rescue van!";
+    message.textContent = "Give both animals first aid and take them to the rescue van!";
     tip.textContent = "Find each animal and bring them to the van!";
     tip.classList.remove("is-hidden");
     startScreen.hidden = true;
     startScreen.classList.remove("is-complete");
     startTitle.textContent = "Ready, Ranger?";
-    startCopy.textContent = "Give all 3 animal friends first aid, then guide them to the safe van.";
+    startCopy.textContent = "Give both animal friends first aid, then guide them to the safe van.";
     startButton.innerHTML = "<span aria-hidden=\"true\">🌿</span> Start Rescue";
     restartButton.hidden = false;
     gameCard.classList.add("is-playing");
