@@ -38,6 +38,10 @@
             <span class="timer-icon" aria-hidden="true">⏱️</span>
             <span class="timer-details"><small>TIME LEFT</small><strong id="countdown-timer">2:00</strong></span>
           </div>
+          <div class="litter-card" id="litter-card" hidden aria-label="Litter pickup progress">
+            <span class="litter-icon" aria-hidden="true">♻️</span>
+            <span class="litter-details"><small>LITTER CLEARED</small><strong><span id="litter-count">0</span><small> / <span id="litter-total">5</span></small></strong></span>
+          </div>
         </div>
       </div>
 
@@ -55,8 +59,10 @@
               <button class="level-choice is-selected" type="button" data-level="meadow" aria-pressed="true">1 · River Meadow</button>
               <button class="level-choice" type="button" data-level="grove" aria-pressed="false">2 · Twilight Grove</button>
               <button class="level-choice" type="button" data-level="snow" aria-pressed="false">3 · Pine Trail</button>
+              <button class="level-choice" type="button" data-level="autumn" aria-pressed="false">4 · Autumn Crossing</button>
+              <button class="level-choice" type="button" data-level="canopy" aria-pressed="false">5 · Canopy Garden</button>
             </div>
-            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.<span class="switch-instruction" hidden> Press <kbd>E</kbd> near a switch to change scenery; trails stay open.</span></span><span class="mobile-instructions">Move with arrows. Tap Interact near an animal.<span class="switch-instruction" hidden> Tap near a switch to change scenery; trails stay open.</span></span></p>
+            <p class="start-instructions"><strong>How to play</strong><br><span class="desktop-instructions">Move with the arrow keys. Get close and press <kbd>E</kbd> to give first aid.<span class="switch-instruction" hidden> Press <kbd>E</kbd> near a switch to change scenery; trails stay open.</span><span class="litter-instruction" hidden> Press <kbd>E</kbd> near litter to pick it up and help keep the forest clean.</span></span><span class="mobile-instructions">Move with arrows. Tap Interact near an animal.<span class="switch-instruction" hidden> Tap near a switch to change scenery; trails stay open.</span><span class="litter-instruction" hidden> Tap near litter to pick it up and help keep the forest clean.</span></span></p>
             <button class="start-button" id="start-button" type="button"><span aria-hidden="true">🌿</span> Start Rescue</button>
           </div>
         </section>
@@ -76,7 +82,7 @@
           <button type="button" data-move="down" aria-label="Move down">↓</button>
           <button type="button" data-move="right" aria-label="Move right">→</button>
         </div>
-        <button class="first-aid-touch-button" id="first-aid-touch-button" type="button" aria-label="Interact with nearby animal or environment switch" disabled>🩹 Interact</button>
+        <button class="first-aid-touch-button" id="first-aid-touch-button" type="button" aria-label="Interact with nearby animal, switch, or litter" disabled>🩹 Interact</button>
       </div>
     </section>
     <footer class="page-footer">Be kind. Be curious. Help wildlife thrive. <span aria-hidden="true">🐾</span></footer>
